@@ -1,0 +1,517 @@
+﻿@model vpTalent.ViewModel.ReporteUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<link rel="stylesheet"
+      href="~/css/usuario.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+
+            <h1>Usuarios</h1>
+
+            <p>
+                Consulta y filtra los usuarios registrados en el sistema.
+            </p>
+
+        </div>
+
+
+        <a asp-action="Create"
+           class="btn-nuevo-usuario">
+
+            <i data-lucide="plus"></i>
+
+            <span>
+                Nuevo Usuario
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         FILTROS
+         ========================================= -->
+
+    <div class="usuario-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="usuario-filtros-form">
+
+
+            <!-- =========================
+                 BUSCADOR GENERAL
+                 ========================= -->
+
+            <div class="usuario-filtro">
+
+                <label>
+                    Buscar
+                </label>
+
+                <input type="text"
+                       name="texto"
+                       value="@Model.Texto"
+                       placeholder="Código, nombre, email..."
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+                 ESTADO
+                 ========================= -->
+
+            <div class="usuario-filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="ACTIVO"
+                            selected="@(Model.Estado == "ACTIVO")">
+                        Activo
+                    </option>
+
+                    <option value="INACTIVO"
+                            selected="@(Model.Estado == "INACTIVO")">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+                 ROL
+                 ========================= -->
+
+            <div class="usuario-filtro">
+
+                <label>
+                    Rol
+                </label>
+
+                <select name="rol"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="GERENTE"
+                            selected="@(Model.Rol == "GERENTE")">
+                        Gerente
+                    </option>
+
+                    <option value="ANALISTA"
+                            selected="@(Model.Rol == "ANALISTA")">
+                        Analista
+                    </option>
+
+                    <option value="RECLUTADOR"
+                            selected="@(Model.Rol == "RECLUTADOR")">
+                        Reclutador
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+                 BOTONES
+                 ========================= -->
+
+            <div class="usuario-filtros-acciones">
+
+                <button type="submit"
+                        class="usuario-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="usuario-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+
+    <div class="elemento-card">
+
+        <div class="table-container">
+
+            <table class="elemento-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            CÓDIGO
+                        </th>
+
+                        <th>
+                            NOMBRE
+                        </th>
+
+                        <th>
+                            EMAIL
+                        </th>
+
+                        <th class="acciones-header">
+                            ROL
+                        </th>
+
+                        <th class="acciones-header">
+                            ESTADO
+                        </th>
+
+                        <th class="acciones-header">
+                            ACCIONES
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Usuarios.Any())
+                    {
+                        @foreach (var usuario in Model.Usuarios)
+                        {
+                            <tr>
+
+                                <!-- =========================
+                                     CÓDIGO
+                                     ========================= -->
+
+                                <td>
+
+                                    <span class="elemento-codigo">
+                                        @usuario.Codigo
+                                    </span>
+
+                                </td>
+
+
+                                <!-- =========================
+                                     NOMBRE
+                                     ========================= -->
+
+                                <td>
+
+                                    <span class="elemento-nombre">
+                                        @usuario.Nombre
+                                        @usuario.Apellido
+                                    </span>
+
+                                </td>
+
+
+                                <!-- =========================
+                                     EMAIL
+                                     ========================= -->
+
+                                <td>
+
+                                    <span class="elemento-email">
+                                        @usuario.Email
+                                    </span>
+
+                                </td>
+
+
+                                <!-- =========================
+                                     ROL
+                                     ========================= -->
+
+                                <td>
+
+                                    @switch (usuario.Rol)
+                                    {
+                                        case "GERENTE":
+
+                                            <span class="elemento-rol rol-gerente">
+                                                Gerente
+                                            </span>
+
+                                            break;
+
+
+                                        case "ANALISTA":
+
+                                            <span class="elemento-rol rol-analista">
+                                                Analista
+                                            </span>
+
+                                            break;
+
+
+                                        case "RECLUTADOR":
+
+                                            <span class="elemento-rol rol-reclutador">
+                                                Reclutador
+                                            </span>
+
+                                            break;
+
+
+                                        default:
+
+                                            <span class="elemento-rol">
+                                                @usuario.Rol
+                                            </span>
+
+                                            break;
+                                    }
+
+                                </td>
+
+
+                                <!-- =========================
+                                     ESTADO
+                                     ========================= -->
+
+                                <td>
+
+                                    @if (usuario.Estado == "ACTIVO")
+                                    {
+                                        <span class="elemento-status status-activo">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="elemento-status status-inactivo">
+                                            Inactivo
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- =========================
+                                     ACCIONES
+                                     ========================= -->
+
+                                <td>
+
+                                    <div class="elemento-acciones">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@usuario.IdUsuario"
+                                           class="elemento-action-btn"
+                                           title="Ver detalle">
+
+                                            <i data-lucide="eye"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="6">
+
+                                <div class="elemento-empty">
+
+                                    <div class="elemento-empty-icon">
+
+                                        <i data-lucide="users"></i>
+
+                                    </div>
+
+                                    <h3>
+                                        No se encontraron usuarios
+                                    </h3>
+
+                                    <p>
+                                        No existen usuarios que coincidan con los filtros seleccionados.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+
+            <!-- =========================================
+                 PAGINACIÓN
+                 ========================================= -->
+            @if (Model.TotalPaginas > 0)
+            {
+                <div class="usuario-paginacion">
+
+
+                    <!-- =========================
+                         CONTADOR
+                         ========================= -->
+
+                    <div class="usuario-paginacion-info">
+
+                        Mostrando
+
+                        <strong>
+                            @(((Model.PaginaActual - 1)
+                                * Model.TamanoPagina) + 1)
+                        </strong>
+
+                        -
+
+                        <strong>
+                            @Math.Min(
+                                Model.PaginaActual * Model.TamanoPagina,
+                                Model.TotalRegistros)
+                        </strong>
+
+                        de
+
+                        <strong>
+                            @Model.TotalRegistros
+                        </strong>
+
+                        usuarios
+
+                    </div>
+
+
+                    <!-- =========================
+                         CONTROLES
+                         ========================= -->
+
+                    <div class="usuario-paginacion-controles">
+
+
+                        <!-- ANTERIOR -->
+                        @if (Model.TienePaginaAnterior)
+                        {
+                            <a class="usuario-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   rol = Model.Rol,
+                                   page = Model.PaginaActual - 1
+                               })">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </a>
+                        }
+
+
+                        <!-- NÚMEROS -->
+                        @for (
+                                                    int pagina = 1;
+                                                    pagina <= Model.TotalPaginas;
+                                                    pagina++)
+                        {
+                            <a class="usuario-pagina-btn
+                                @(pagina == Model.PaginaActual
+                                   ? "pagina-activa"
+                                   : "")"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   rol = Model.Rol,
+                                   page = pagina
+                               })">
+
+                                @pagina
+
+                            </a>
+                        }
+
+
+                        <!-- SIGUIENTE -->
+                        @if (Model.TienePaginaSiguiente)
+                        {
+                            <a class="usuario-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   rol = Model.Rol,
+                                   page = Model.PaginaActual + 1
+                               })">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+}

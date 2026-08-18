@@ -1,0 +1,156 @@
+﻿@model vpTalent.ViewModel.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>vpTalent - Iniciar sesión</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background-color: #f5f3fa;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 420px;
+                padding: 20px;
+            }
+
+            .login-card {
+                background-color: white;
+                border-radius: 15px;
+                padding: 35px;
+                box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+            }
+
+            .login-title {
+                text-align: center;
+                color: #211d3d;
+                font-weight: 700;
+                margin-bottom: 5px;
+            }
+
+            .login-subtitle {
+                text-align: center;
+                color: #777;
+                margin-bottom: 30px;
+            }
+
+            .form-label {
+                font-weight: 600;
+                color: #333;
+            }
+
+            .btn-login {
+                width: 100%;
+                background-color: #7048ed;
+                color: white;
+                border: none;
+                padding: 11px;
+                border-radius: 8px;
+                font-weight: 600;
+            }
+
+            .btn-login:hover {
+                    background: #6138dd;
+                    color: white;
+            }
+
+            .validation-summary {
+                color: #dc3545;
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h2 class="login-title">
+                vpTalent
+            </h2>
+
+            <p class="login-subtitle">
+                Iniciar sesión
+            </p>
+
+            <form asp-controller="Login"
+                  asp-action="Index"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary">
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label">
+                        Correo electrónico
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="Ingrese su correo" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Password"
+                           class="form-label">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Ingrese su contraseña" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-login">
+                    Ingresar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

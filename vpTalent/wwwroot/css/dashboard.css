@@ -1,0 +1,648 @@
+﻿/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-page {
+    padding: 35px 40px 50px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.elemento-header {
+    background-color: #ffffff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding:20px;
+}
+
+    .elemento-header h1 {
+        margin: 0;
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .elemento-header p {
+        margin: 5px 0 0;
+        color: #98a2b3;
+        font-size: 13px;
+    }
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.dashboard-section {
+    margin-bottom: 35px;
+    background: #ffff;
+    padding:20px;
+}
+
+.dashboard-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+    .dashboard-section-header h2 {
+        margin: 0;
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .dashboard-section-header span {
+        display: block;
+        margin-top: 4px;
+        color: #858194;
+        font-size: 13px;
+    }
+
+.dashboard-link {
+    color: #7048ed;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .dashboard-link:hover {
+        color: #5d38d6;
+        text-decoration: underline;
+    }
+
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eceaf2;
+}
+
+.dashboard-card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background-color: #f0ecff;
+    color: #7048ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .dashboard-card-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+.dashboard-card-label {
+    display: block;
+    color: #858194;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.dashboard-card strong {
+    display: block;
+    color: #211d3d;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CARD DE LA TABLA
+   ========================================================= */
+
+.elemento-table-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.elemento-table-card h3 {
+    margin: 20px ;
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 600;
+}
+/* =========================================================
+   CONTENEDOR DE TABLA
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   TABLA
+   ========================================================= */
+
+.elemento-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+    .elemento-table th:nth-child(1),
+    .elemento-table td:nth-child(1) {
+        width: 9%;
+    }
+
+    .elemento-table th:nth-child(2),
+    .elemento-table td:nth-child(2) {
+        width: 15%;
+    }
+
+    .elemento-table th:nth-child(3),
+    .elemento-table td:nth-child(3) {
+        width: 15%;
+    }
+
+    .elemento-table th:nth-child(4),
+    .elemento-table td:nth-child(4) {
+        width: 15%;
+    }
+
+    .elemento-table th:nth-child(5),
+    .elemento-table td:nth-child(5) {
+        width: 9%;
+    }
+
+    .elemento-table th:nth-child(6),
+    .elemento-table td:nth-child(6) {
+        width: 9%;
+    }
+
+
+
+/* =========================================================
+   TABLA
+   ========================================================= */
+
+.elemento-table-2 {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+    .elemento-table-2 th:nth-child(1),
+    .elemento-table-2 td:nth-child(1) {
+        width: 9%;
+    }
+
+    .elemento-table-2 th:nth-child(2),
+    .elemento-table-2 td:nth-child(2) {
+        width: 9%;
+    }
+
+    .elemento-table-2 th:nth-child(3),
+    .elemento-table-2 td:nth-child(3) {
+        width: 9%;
+    }
+
+    .elemento-table-2 th:nth-child(4),
+    .elemento-table-2 td:nth-child(4) {
+        width: 15%;
+    }
+
+    .elemento-table-2 th:nth-child(5),
+    .elemento-table-2 td:nth-child(5) {
+        width: 15%;
+    }
+
+    .elemento-table-2 th:nth-child(6),
+    .elemento-table-2 td:nth-child(6) {
+        width: 15%;
+    }
+
+    .elemento-table-2 th:nth-child(7),
+    .elemento-table td:nth-child(7) {
+        width: 9%;
+        text-align: center;
+    }
+
+    .elemento-table-2 th:nth-child(8),
+    .elemento-table-2 td:nth-child(8) {
+        width: 9%;
+        text-align: center;
+    }
+    /* =========================================================
+   HEADER TABLA
+   ========================================================= */
+
+    .elemento-table thead {
+        background: #ffffff;
+    }
+
+    .elemento-table th {
+        height: 46px;
+        padding: 0 14px;
+        border-bottom: 1px solid #eeeeee;
+        color: #667085;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+        .elemento-table th.acciones-header {
+            text-align: center;
+        }
+
+
+    /* =========================================================
+   CUERPO TABLA
+   ========================================================= */
+
+    .elemento-table tbody tr {
+        transition: background 0.15s ease;
+    }
+
+        .elemento-table tbody tr:hover {
+            background: #fafaff;
+        }
+
+    .elemento-table td {
+        height: 62px;
+        padding: 0 14px;
+        border-bottom: 1px solid #f1f2f4;
+        color: #344054;
+        vertical-align: middle;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .elemento-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+/* =========================================================
+   CÓDIGO DEL PROCESO
+   ========================================================= */
+
+.elemento-codigo {
+    color: #7048ed;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   VACANTE
+   ========================================================= */
+
+.elemento-vacante {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.elemento-vacante-codigo {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elemento-vacante-cargo {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   RESPONSABLE
+   ========================================================= */
+
+.elemento-responsable {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elemento-sin-dato {
+    color: #98a2b3;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FECHAS
+   ========================================================= */
+
+.elemento-fecha {
+    color: #667085;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   CANTIDAD DE CANDIDATOS
+   ========================================================= */
+
+.elemento-cantidad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #f2f4f7;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   ESTADOS DEL INDEX
+   ========================================================= */
+
+.elemento-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 86px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+    /* ABIERTO */
+
+    .elemento-status.status-abierto {
+        background: #ecfdf3;
+        color: #027a48;
+    }
+
+
+    /* EN SELECCIÓN */
+
+    .elemento-status.status-seleccion {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+
+    /* EN ENTREVISTA */
+
+    .elemento-status.status-entrevista {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+
+    /* TERNA */
+
+    .elemento-status.status-terna {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+
+    /* EVALUACIÓN CLIENTE */
+
+    .elemento-status.status-evaluacion {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+
+    /* CERRADO */
+
+    .elemento-status.status-cerrado {
+        background: #f2f4f7;
+        color: #475467;
+    }
+
+
+    /* CANCELADO */
+
+    .elemento-status.status-cancelado {
+        background: #fef3f2;
+        color: #b42318;
+    }
+
+
+
+/* =========================================================
+   BOTONES DEL PROCESO
+   ========================================================= */
+
+.proceso-primary-btn,
+.proceso-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.proceso-primary-btn {
+    border: 1px solid #7048ed;
+    background: #7048ed;
+    color: #ffffff;
+}
+
+    .proceso-primary-btn:hover {
+        background: #633bdc;
+        border-color: #633bdc;
+        color: #ffffff;
+    }
+
+.proceso-secondary-btn {
+    border: 1px solid #dfe3ea;
+    background: #ffffff;
+    color: #667085;
+}
+
+    .proceso-secondary-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+    .proceso-primary-btn svg,
+    .proceso-secondary-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.elemento-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.elemento-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 30px;
+    padding: 10px;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    background: #7048ed;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    gap: 6px;
+}
+
+    .elemento-action-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.8;
+    }
+
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.elemento-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 40px;
+    text-align: center;
+}
+
+.elemento-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .elemento-empty-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+.elemento-empty h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.elemento-empty p {
+    margin: 6px 0 18px;
+    color: #98a2b3;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE INDEX
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .elemento-page {
+        padding: 16px;
+    }
+
+    .elemento-header {
+        margin-bottom: 14px;
+    }
+
+        .elemento-header h1 {
+            font-size: 17px;
+        }
+
+        .elemento-header p {
+            font-size: 12px;
+        }
+
+    .elemento-table {
+        min-width: 1000px;
+    }
+
+        .elemento-table th {
+            height: 42px;
+            padding: 0 12px;
+            font-size: 11px;
+        }
+
+        .elemento-table td {
+            height: 56px;
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+    .elemento-status {
+        height: 26px;
+        min-width: 80px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+}

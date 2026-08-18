@@ -1,0 +1,641 @@
+﻿@model vpTalent.ViewModel.ReporteVacanteViewModel
+
+@{
+    ViewData["Title"] = "Reporte de Vacantes";
+}
+
+<link rel="stylesheet"
+      href="~/css/vacante.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+
+            <h1>Vacantes</h1>
+
+            <p>
+                Consulta y filtra las vacantes registradas.
+            </p>
+
+        </div>
+        <a asp-action="Create"
+           class="btn-nuevo">
+
+            <i data-lucide="plus"></i>
+
+            Nueva Vacante
+
+        </a>
+    </div>
+
+
+    <!-- =========================================
+         FILTROS
+         ========================================= -->
+
+    <div class="vacante-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="vacante-filtros-form">
+
+          
+            <!-- =========================
+                 BUSCADOR
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Buscar
+                </label>
+
+                <input type="text"
+                       name="texto"
+                       value="@Model.Texto"
+                       placeholder="Código, cargo, cliente, ubicación..."
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+                 CLIENTE
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Cliente
+                </label>
+
+                <select name="idCliente"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    @foreach (var cliente in Model.Clientes)
+                    {
+                        <option value="@cliente.IdCliente"
+                                selected="@(Model.IdCliente == cliente.IdCliente)">
+                            @cliente.RazonSocial
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+                 ESTADO
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="ABIERTA"
+                            selected="@(Model.Estado == "ABIERTA")">
+                        Abierta
+                    </option>
+
+                    <option value="EN_PROCESO"
+                            selected="@(Model.Estado == "EN_PROCESO")">
+                        En proceso
+                    </option>
+
+                    <option value="CERRADA"
+                            selected="@(Model.Estado == "CERRADA")">
+                        Cerrada
+                    </option>
+
+                    <option value="CANCELADA"
+                            selected="@(Model.Estado == "CANCELADA")">
+                        Cancelada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+                 MODALIDAD
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Modalidad
+                </label>
+
+                <select name="modalidad"
+                        class="form-select">
+
+                    <option value="">
+                        Todas
+                    </option>
+
+                    <option value="PRESENCIAL"
+                            selected="@(Model.Modalidad == "PRESENCIAL")">
+                        Presencial
+                    </option>
+
+                    <option value="HIBRIDO"
+                            selected="@(Model.Modalidad == "HIBRIDO")">
+                        Híbrido
+                    </option>
+
+                    <option value="REMOTO"
+                            selected="@(Model.Modalidad == "REMOTO")">
+                        Remoto
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+                 VENCIMIENTO DESDE
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Vencimiento desde
+                </label>
+
+                <input type="date"
+                       name="fechaDesde"
+                       value="@(Model.FechaDesde?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+                 VENCIMIENTO HASTA
+                 ========================= -->
+
+            <div class="vacante-filtro">
+
+                <label>
+                    Vencimiento hasta
+                </label>
+
+                <input type="date"
+                       name="fechaHasta"
+                       value="@(Model.FechaHasta?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+                 BOTONES
+                 ========================= -->
+
+            <div class="vacante-filtros-acciones">
+
+                <button type="submit"
+                        class="vacante-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="vacante-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+
+    <div class="elemento-table-card">
+
+        <div class="table-container">
+
+            <table class="elemento-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>CÓDIGO</th>
+
+                        <th>CARGO</th>
+
+                        <th>CLIENTE / EMPRESA</th>
+
+                        <th>MODALIDAD</th>
+
+                        <th>UBICACIÓN</th>
+
+                        <th class="acciones-header">
+                            VACANTES
+                        </th>
+
+                        <th class="acciones-header">
+                            ESTADO
+                        </th>
+
+                        <th class="acciones-header">
+                            VENCIMIENTO
+                        </th>
+
+                        <th class="acciones-header">
+                            ACCIONES
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Vacantes.Any())
+                    {
+                        @foreach (var vacante in Model.Vacantes)
+                        {
+                            <tr>
+
+                                <!-- CÓDIGO -->
+
+                                <td>
+
+                                    <span class="elemento-codigo">
+                                        @vacante.Codigo
+                                    </span>
+
+                                </td>
+
+
+                                <!-- CARGO -->
+
+                                <td>
+
+                                    <span class="elemento-cargo">
+                                        @vacante.Cargo
+                                    </span>
+
+                                </td>
+
+
+                                <!-- CLIENTE -->
+
+                                <td>
+
+                                    @if (vacante.IdClienteNavigation != null)
+                                    {
+                                        <span class="elemento-cliente">
+                                            @vacante.IdClienteNavigation.RazonSocial
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="elemento-sin-dato">
+                                            Sin cliente
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- MODALIDAD -->
+
+                                <td>
+
+                                    <span class="elemento-modalidad">
+
+                                        @switch (vacante.Modalidad)
+                                        {
+                                            case "PRESENCIAL":
+                                                @:Presencial
+                                                break;
+
+                                            case "HIBRIDO":
+                                                @:Híbrido
+                                                break;
+
+                                            case "REMOTO":
+                                                @:Remoto
+                                                break;
+
+                                            default:
+                                                @vacante.Modalidad
+                                                break;
+                                        }
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- UBICACIÓN -->
+
+                                <td>
+
+                                    <span class="elemento-ubicacion">
+                                        @vacante.Ubicacion
+                                    </span>
+
+                                </td>
+
+
+                                <!-- VACANTES -->
+
+                                <td>
+
+                                    <span class="elemento-cantidad">
+
+                                        @vacante.CantidadCubiertas
+                                        /
+                                        @vacante.CantidadVacantes
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ESTADO -->
+
+                                <td>
+
+                                    @switch (vacante.Estado)
+                                    {
+                                        case "ABIERTA":
+
+                                            <span class="elemento-status status-activa">
+                                                Abierta
+                                            </span>
+
+                                            break;
+
+                                        case "EN_PROCESO":
+
+                                            <span class="elemento-status status-proceso">
+                                                En proceso
+                                            </span>
+
+                                            break;
+
+                                        case "CERRADA":
+
+                                            <span class="elemento-status status-cerrada">
+                                                Cerrada
+                                            </span>
+
+                                            break;
+
+                                        case "CANCELADA":
+
+                                            <span class="elemento-status status-cancelada">
+                                                Cancelada
+                                            </span>
+
+                                            break;
+
+                                        default:
+
+                                            <span class="elemento-status">
+                                                @vacante.Estado
+                                            </span>
+
+                                            break;
+                                    }
+
+                                </td>
+
+
+                                <!-- VENCIMIENTO -->
+
+                                <td>
+
+                                    <span class="elemento-fecha">
+
+                                        @vacante.FechaLimite
+                                        .ToString("dd/MM/yyyy")
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ACCIONES -->
+
+                                <td>
+
+                                    <div class="elemento-acciones">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@vacante.IdVacante"
+                                           class="elemento-action-btn"
+                                           title="Ver detalle">
+
+                                            <i data-lucide="eye"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="9">
+
+                                <div class="elemento-empty">
+
+                                    <div class="elemento-empty-icon">
+
+                                        <i data-lucide="briefcase-business"></i>
+
+                                    </div>
+
+                                    <h3>
+                                        No se encontraron vacantes
+                                    </h3>
+
+                                    <p>
+                                        No existen vacantes que coincidan con los filtros seleccionados.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+
+            <!-- =========================================
+                 PAGINACIÓN
+                 ========================================= -->
+            @if (Model.TotalPaginas > 0)
+            {
+                <div class="vacante-paginacion">
+
+                    <div class="vacante-paginacion-info">
+
+                        Mostrando
+
+                        <strong>
+                            @(((Model.PaginaActual - 1)
+                                * Model.TamanoPagina) + 1)
+                        </strong>
+
+                        -
+
+                        <strong>
+                            @Math.Min(
+                                Model.PaginaActual * Model.TamanoPagina,
+                                Model.TotalRegistros)
+                        </strong>
+
+                        de
+
+                        <strong>
+                            @Model.TotalRegistros
+                        </strong>
+
+                        vacantes
+
+                    </div>
+
+
+                    <div class="vacante-paginacion-controles">
+
+
+                        <!-- ANTERIOR -->
+                        @if (Model.TienePaginaAnterior)
+                        {
+                            <a class="vacante-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   estado = Model.Estado,
+                                   modalidad = Model.Modalidad,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = Model.PaginaActual - 1
+                               })">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </a>
+                        }
+
+
+                        <!-- NÚMEROS -->
+                        @for (
+                                                    int pagina = 1;
+                                                    pagina <= Model.TotalPaginas;
+                                                    pagina++)
+                        {
+                            <a class="vacante-pagina-btn
+                                @(pagina == Model.PaginaActual
+                                   ? "pagina-activa"
+                                   : "")"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   estado = Model.Estado,
+                                   modalidad = Model.Modalidad,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = pagina
+                               })">
+
+                                @pagina
+
+                            </a>
+                        }
+
+
+                        <!-- SIGUIENTE -->
+                        @if (Model.TienePaginaSiguiente)
+                        {
+                            <a class="vacante-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   estado = Model.Estado,
+                                   modalidad = Model.Modalidad,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = Model.PaginaActual + 1
+                               })">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+}

@@ -1,0 +1,668 @@
+﻿@model vpTalent.ViewModel.ProcesoIndexViewModel
+
+@{
+    ViewData["Title"] = "Procesos de Selección";
+}
+
+<link rel="stylesheet"
+      href="~/css/proceso.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+
+            <h1>Procesos</h1>
+
+            <p>
+                Consulta y gestiona los procesos de selección registrados.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================
+     FILTROS DEL REPORTE
+     ========================================= -->
+
+    <div class="proceso-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="proceso-filtros-form">
+
+
+
+            <!-- BUSCADOR -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Buscar
+                </label>
+
+                <input type="text"
+                       name="texto"
+                       value="@Model.Texto"
+                       placeholder="Código, vacante, cliente, responsable..."
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- CLIENTE -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Cliente
+                </label>
+
+                <select name="idCliente"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    @foreach (var cliente in Model.Clientes)
+                    {
+                        <option value="@cliente.IdCliente"
+                                selected="@(Model.IdCliente == cliente.IdCliente)">
+                            @cliente.RazonSocial
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <!-- VACANTE -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Vacante
+                </label>
+
+                <select name="idVacante"
+                        class="form-select">
+
+                    <option value="">
+                        Todas
+                    </option>
+
+                    @foreach (var vacante in Model.Vacantes)
+                    {
+                        <option value="@vacante.IdVacante"
+                                selected="@(Model.IdVacante == vacante.IdVacante)">
+                            @vacante.Cargo
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <!-- RESPONSABLE -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Responsable
+                </label>
+
+                <select name="idUsuario"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    @foreach (var usuario in Model.Usuarios)
+                    {
+                        <option value="@usuario.IdUsuario"
+                                selected="@(Model.IdUsuario == usuario.IdUsuario)">
+                            @usuario.Nombre @usuario.Apellido
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <!-- ESTADO -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="ABIERTO"
+                            selected="@(Model.Estado == "ABIERTO")">
+                        Abierto
+                    </option>
+
+                    <option value="EN_SELECCION"
+                            selected="@(Model.Estado == "EN_SELECCION")">
+                        En selección
+                    </option>
+
+                    <option value="EN_ENTREVISTA"
+                            selected="@(Model.Estado == "EN_ENTREVISTA")">
+                        En entrevista
+                    </option>
+
+                    <option value="TERNA"
+                            selected="@(Model.Estado == "TERNA")">
+                        Terna
+                    </option>
+
+                    <option value="EN_EVALUACION_CLIENTE"
+                            selected="@(Model.Estado == "EN_EVALUACION_CLIENTE")">
+                        Evaluación cliente
+                    </option>
+
+                    <option value="CERRADO"
+                            selected="@(Model.Estado == "CERRADO")">
+                        Cerrado
+                    </option>
+
+                    <option value="CANCELADO"
+                            selected="@(Model.Estado == "CANCELADO")">
+                        Cancelado
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- FECHA DESDE -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Desde
+                </label>
+
+                <input type="date"
+                       name="fechaDesde"
+                       value="@(Model.FechaDesde?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- FECHA HASTA -->
+
+            <div class="proceso-filtro">
+
+                <label>
+                    Hasta
+                </label>
+
+                <input type="date"
+                       name="fechaHasta"
+                       value="@(Model.FechaHasta?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- BOTONES -->
+
+            <div class="proceso-filtros-acciones">
+
+                <button type="submit"
+                        class="proceso-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="proceso-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+
+    <div class="elemento-table-card">
+
+        <div class="table-container">
+
+            <table class="elemento-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>CÓDIGO</th>
+
+                        <th>VACANTE</th>
+
+                        <th>CLIENTE</th>
+
+                        <th>RESPONSABLE</th>
+
+                        <th>ESTADO</th>
+
+                        <th>INICIO</th>
+
+                        <th>VENCIMIENTO</th>
+
+                        <th class="acciones-header">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Procesos.Any())
+                    {
+                        @foreach (var proceso in Model.Procesos)
+                        {
+
+                            <tr>
+
+                                <!-- =================================
+                                     CÓDIGO
+                                     ================================= -->
+
+                                <td>
+
+                                    <span class="elemento-codigo">
+                                        @proceso.Codigo
+                                    </span>
+
+                                </td>
+
+
+                                <!-- =================================
+                                     VACANTE
+                                     ================================= -->
+
+                                <td>
+
+                                    <div class="elemento-vacante">
+                                        @if (proceso.IdVacanteNavigation != null)
+                                        {
+                                            <span class="elemento-vacante-cargo">
+                                                @proceso.IdVacanteNavigation.Cargo
+                                            </span>
+                                        }
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    @if (proceso.IdVacanteNavigation?.IdClienteNavigation != null)
+                                    {
+                                        <span class="elemento-responsable">
+                                            @proceso.IdVacanteNavigation.IdClienteNavigation.RazonSocial
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="elemento-sin-dato">
+                                            Sin cliente
+                                        </span>
+                                    }
+
+                                </td>
+                                <!-- =================================
+                                     RESPONSABLE
+                                     ================================= -->
+
+                                <td>
+
+                                    @if (proceso.IdUsuarioNavigation != null)
+                                    {
+                                        <span class="elemento-responsable">
+                                            @proceso.IdUsuarioNavigation.Nombre
+                                            @proceso.IdUsuarioNavigation.Apellido
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="elemento-sin-dato">
+                                            Usuario #@proceso.IdUsuario
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- =================================
+                                     ESTADO
+                                     ================================= -->
+
+                                <td>
+
+                                    @switch (proceso.Estado)
+                                    {
+                                        case "ABIERTO":
+
+                                            <span class="elemento-status status-abierto">
+                                                Abierto
+                                            </span>
+
+                                            break;
+
+
+                                        case "EN_SELECCION":
+
+                                            <span class="elemento-status status-seleccion">
+                                                En selección
+                                            </span>
+
+                                            break;
+
+
+                                        case "EN_ENTREVISTA":
+
+                                            <span class="elemento-status status-entrevista">
+                                                En entrevista
+                                            </span>
+
+                                            break;
+
+
+                                        case "TERNA":
+
+                                            <span class="elemento-status status-terna">
+                                                Terna
+                                            </span>
+
+                                            break;
+
+
+                                        case "EN_EVALUACION_CLIENTE":
+
+                                            <span class="elemento-status status-evaluacion">
+                                                Evaluación cliente
+                                            </span>
+
+                                            break;
+
+
+                                        case "CERRADO":
+
+                                            <span class="elemento-status status-cerrado">
+                                                Cerrado
+                                            </span>
+
+                                            break;
+
+
+                                        case "CANCELADO":
+
+                                            <span class="elemento-status status-cancelado">
+                                                Cancelado
+                                            </span>
+
+                                            break;
+
+
+                                        default:
+
+                                            <span class="elemento-status">
+                                                @proceso.Estado
+                                            </span>
+
+                                            break;
+                                    }
+
+                                </td>
+
+
+                                <!-- =================================
+                                     FECHA INICIO
+                                     ================================= -->
+
+                                <td>
+
+                                    <span class="elemento-fecha">
+
+                                        @proceso.FechaInicio.ToString("dd/MM/yyyy")
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- =================================
+                                     FECHA LÍMITE
+                                     ================================= -->
+
+                                <td>
+
+                                    <span class="elemento-fecha">
+
+                                        @proceso.FechaLimite.ToString("dd/MM/yyyy")
+
+                                    </span>
+
+                                </td>
+
+
+
+
+                                <!-- =================================
+                                     ACCIONES
+                                     ================================= -->
+
+                                <td>
+
+                                    <div class="elemento-acciones">
+
+                                        <!--Gestionar-->
+                                        <a asp-action="Gestionar"
+                                           asp-route-id="@proceso.IdProceso"
+                                           class="proceso-secondary-btn"
+                                           title="Ver proceso">
+                                            <i data-lucide="eye"></i>
+                                            <span>Ver proceso</span>
+                                        </a>
+
+                                      
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        <!-- =================================
+                             ESTADO VACÍO
+                             ================================= -->
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="elemento-empty">
+
+                                    <div class="elemento-empty-icon">
+
+                                        <i data-lucide="clipboard-list"></i>
+
+                                    </div>
+
+                                    <h3>
+                                        No hay procesos registrados
+                                    </h3>
+
+                                    <p>
+                                        Todavía no se ha iniciado ningún proceso de selección.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+            @if (Model.TotalPaginas > 0)
+            {
+                <div class="proceso-paginacion">
+
+                    <div class="proceso-paginacion-info">
+
+                        Mostrando
+
+                        <strong>
+                            @(((Model.PaginaActual - 1) * Model.TamanoPagina) + 1)
+                        </strong>
+
+                        -
+
+                        <strong>
+                            @Math.Min(
+                                Model.PaginaActual * Model.TamanoPagina,
+                                Model.TotalRegistros)
+                        </strong>
+
+                        de
+
+                        <strong>
+                            @Model.TotalRegistros
+                        </strong>
+
+                        procesos
+
+                    </div>
+
+
+                    <div class="proceso-paginacion-controles">
+
+                        @if (Model.TienePaginaAnterior)
+                        {
+                            <a class="proceso-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   idVacante = Model.IdVacante,
+                                   idUsuario = Model.IdUsuario,
+                                   estado = Model.Estado,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = Model.PaginaActual - 1
+                               })">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </a>
+                        }
+
+
+                        @for (int pagina = 1;
+                              pagina <= Model.TotalPaginas;
+                              pagina++)
+                        {
+                            <a class="proceso-pagina-btn
+                                @(pagina == Model.PaginaActual
+                                  ? "pagina-activa"
+                                  : "")"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   idVacante = Model.IdVacante,
+                                   idUsuario = Model.IdUsuario,
+                                   estado = Model.Estado,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = pagina
+                               })">
+
+                                @pagina
+
+                            </a>
+                        }
+
+
+                        @if (Model.TienePaginaSiguiente)
+                        {
+                            <a class="proceso-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   idCliente = Model.IdCliente,
+                                   idVacante = Model.IdVacante,
+                                   idUsuario = Model.IdUsuario,
+                                   estado = Model.Estado,
+                                   fechaDesde = Model.FechaDesde,
+                                   fechaHasta = Model.FechaHasta,
+                                   page = Model.PaginaActual + 1
+                               })">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+        </div>
+
+    </div>
+
+</div>
+

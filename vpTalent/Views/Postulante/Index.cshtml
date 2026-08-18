@@ -1,0 +1,502 @@
+﻿@model vpTalent.ViewModel.ReportePostulanteViewModel
+@{
+    ViewData["Title"] = "Postulantes";
+}
+
+<link rel="stylesheet"
+      href="~/css/postulante.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+            <h1>Postulantes</h1>
+            <p>
+                Gestiona los postulantes registrados.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn-nuevo">
+            <i data-lucide="plus"></i>
+            <span>Nuevo Postulante</span>
+        </a>
+
+    </div>
+
+    <!-- =========================================
+     FILTROS DEL REPORTE
+     ========================================= -->
+
+    <div class="postulante-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="postulante-filtros-form">
+
+
+            <!-- =========================
+             BUSCADOR
+             ========================= -->
+
+            <div class="postulante-filtro">
+
+                <label>
+                    Buscar
+                </label>
+
+                <input type="text"
+                       name="texto"
+                       value="@Model.Texto"
+                       placeholder="Código, DNI, nombre, correo..."
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+             ESTADO POSTULANTE
+             ========================= -->
+
+            <div class="postulante-filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value=""
+                            selected="@(string.IsNullOrEmpty(Model.Estado))">
+                        Todos
+                    </option>
+
+                    <option value="ACTIVO"
+                            selected="@(Model.Estado == "ACTIVO")">
+                        Activo
+                    </option>
+
+                    <option value="INACTIVO"
+                            selected="@(Model.Estado == "INACTIVO")">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+             SITUACIÓN
+             ========================= -->
+
+            <div class="postulante-filtro">
+
+                <label>
+                    Situación
+                </label>
+
+                <select name="situacion"
+                        class="form-select">
+
+                    <option value=""
+                            selected="@(string.IsNullOrEmpty(Model.Situacion))">
+                        Todas
+                    </option>
+
+                    <option value="LIBRE"
+                            selected="@(Model.Situacion == "LIBRE")">
+                        Libre
+                    </option>
+
+                    <option value="POSTULADO"
+                            selected="@(Model.Situacion == "POSTULADO")">
+                        Postulado
+                    </option>
+
+                    <option value="ENTREVISTA_PROGRAMADA"
+                            selected="@(Model.Situacion == "ENTREVISTA_PROGRAMADA")">
+                        Entrevista programada
+                    </option>
+
+                    <option value="ENTREVISTADO"
+                            selected="@(Model.Situacion == "ENTREVISTADO")">
+                        Entrevistado
+                    </option>
+
+                    <option value="EN_TERNA"
+                            selected="@(Model.Situacion == "EN_TERNA")">
+                        En terna
+                    </option>
+
+                    <option value="CONTRATADO"
+                            selected="@(Model.Situacion == "CONTRATADO")">
+                        Contratado
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+             ACCIONES
+             ========================= -->
+
+            <div class="postulante-filtros-acciones">
+
+                <button type="submit"
+                        class="postulante-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="postulante-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+
+    <div class="elemento-card">
+        @if (Model.Postulantes == null || !Model.Postulantes.Any())
+        {
+            <!-- =====================================
+                 ESTADO VACÍO
+                 ===================================== -->
+
+            <div class="elemento-empty">
+
+                <div class="elemento-empty-icon">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <h3>
+                    No hay postulantes registrados
+                </h3>
+
+                <p>
+                    Registra un nuevo postulante para comenzar.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <!-- =====================================
+                 TABLA
+                 ===================================== -->
+
+            <div class="table-container">
+
+                <table class="elemento-table">
+
+                    <thead>
+                        <tr>
+                            <th>CÓDIGO</th>
+        
+                            <th>NOMBRE</th>
+                            <th>EMAIL</th>
+                            <th>TELÉFONO</th>
+                            <th>PROFESIÓN</th>
+                            <th class="acciones-header">
+                                ESTADO
+                            </th>
+
+                            <th class="acciones-header">
+                                SITUACIÓN
+                            </th>
+
+                            <th class="acciones-header">
+                                ACCIONES
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <!-- =====================================
+                         CUERPO
+                         ===================================== -->
+
+                    <tbody>
+
+                        @foreach (var item in Model.Postulantes)
+                        {
+                            var postulante = item.Postulante;
+
+                            <tr>
+
+                                <!-- CÓDIGO -->
+                                <td>
+                                    <span class="elemento-codigo">
+                                        @postulante.Codigo
+                                    </span>
+                                </td>
+
+
+
+                                <!-- NOMBRE -->
+                                <td>
+                                    <span class="elemento-nombre">
+                                        @postulante.Nombre @postulante.Apellido
+                                    </span>
+                                </td>
+
+                                <!-- EMAIL -->
+                                <td>
+                                    <span class="elemento-email">
+                                        @postulante.Email
+                                    </span>
+                                </td>
+
+                                <!-- TELÉFONO -->
+                                <td>
+                                    <span class="elemento-telefono">
+                                        @postulante.Telefono
+                                    </span>
+                                </td>
+
+                                <!-- PROFESIÓN -->
+                                <td>
+                                    <span class="elemento-profesion">
+                                        @postulante.Profesion
+                                    </span>
+                                </td>
+
+                                <!-- ESTADO -->
+                                <td>
+                                    @if (postulante.Estado == "ACTIVO")
+                                    {
+                                        <span class="elemento-status status-activo">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="elemento-status status-inactivo">
+                                            Inactivo
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- SITUACIÓN -->
+
+                                <td>
+
+                                    @if (item.Situacion == "SIN_PROCESO")
+                                    {
+                                        <span class="elemento-status status-sin-proceso">
+                                            Sin proceso
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        @switch (item.Situacion)
+                                        {
+                                                case "LIBRE":
+                                                <span class="elemento-status status-libre">
+                                                    Libre
+                                                </span>
+                                                break;
+                                            case "POSTULADO":
+                                                <span class="elemento-status status-postulado">
+                                                    Postulado
+                                                </span>
+                                                break;
+
+                                            case "ENTREVISTA_PROGRAMADA":
+                                                <span class="elemento-status status-entrevista">
+                                                    Entrevista programada
+                                                </span>
+                                                break;
+
+                                            case "ENTREVISTADO":
+                                                <span class="elemento-status status-entrevistado">
+                                                    Entrevistado
+                                                </span>
+                                                break;
+
+                                            case "EN_TERNA":
+                                                <span class="elemento-status status-terna">
+                                                    En terna
+                                                </span>
+                                                break;
+
+                                         
+
+                                            case "CONTRATADO":
+                                                <span class="elemento-status status-contratado">
+                                                    Contratado
+                                                </span>
+                                                break;
+
+                                            default:
+                                                <span class="elemento-status">
+                                                    @item.Situacion
+                                                </span>
+                                                break;
+                                        }
+                                    }
+
+                                </td>
+
+                                <!-- ACCIONES -->
+                                <td>
+
+                                    <div class="elemento-acciones">
+
+                                        <!-- VER -->
+                                        <a asp-action="Details"
+                                           asp-route-id="@postulante.IdPostulante"
+                                           class="elemento-action-btn"
+                                           title="Ver detalle">
+                                            <i data-lucide="eye"></i>
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =========================================
+                 FOOTER / CONTADOR
+                 ========================================= -->
+            @if (Model.TotalPaginas > 0)
+            {
+                <div class="postulante-paginacion">
+
+                    <div class="postulante-paginacion-info">
+
+                        Mostrando
+
+                        <strong>
+                            @(((Model.PaginaActual - 1)
+                                * Model.TamanoPagina) + 1)
+                        </strong>
+
+                        -
+
+                        <strong>
+                            @Math.Min(
+                                Model.PaginaActual * Model.TamanoPagina,
+                                Model.TotalRegistros)
+                        </strong>
+
+                        de
+
+                        <strong>
+                            @Model.TotalRegistros
+                        </strong>
+
+                        postulantes
+
+                    </div>
+
+
+                    <div class="postulante-paginacion-controles">
+
+                        @if (Model.TienePaginaAnterior)
+                        {
+                            <a class="postulante-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   situacion = Model.Situacion,
+                                   page = Model.PaginaActual - 1
+                               })">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </a>
+                        }
+
+
+                        @for (
+                            int pagina = 1;
+                            pagina <= Model.TotalPaginas;
+                            pagina++)
+                        {
+                            <a class="postulante-pagina-btn
+                                @(pagina == Model.PaginaActual
+                                  ? "pagina-activa"
+                                  : "")"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   situacion = Model.Situacion,
+                                   page = pagina
+                               })">
+
+                                @pagina
+
+                            </a>
+                        }
+
+
+                        @if (Model.TienePaginaSiguiente)
+                        {
+                            <a class="postulante-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   situacion = Model.Situacion,
+                                   page = Model.PaginaActual + 1
+                               })">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+}

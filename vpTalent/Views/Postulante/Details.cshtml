@@ -1,0 +1,790 @@
+﻿@model vpTalent.ViewModel.PostulanteDetailsViewModel
+
+@{
+    ViewData["Title"] = "Detalle de Postulante";
+}
+
+<link rel="stylesheet"
+      href="~/css/postulante.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="form-header">
+        <div>
+            <h1>Detalle de Postulante</h1>
+            <p>
+                Consulta la información registrada del postulante.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CARD PRINCIPAL
+         ========================================= -->
+
+    <div class="elemento-detail-card">
+
+
+        <!-- =====================================
+             ENCABEZADO
+             ===================================== -->
+
+        <div class="elemento-detail-header">
+
+            <div class="elemento-detail-icon">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div class="elemento-detail-title">
+
+                <h2>
+                    @Model.Postulante.Nombre @Model.Postulante.Apellido
+                </h2>
+
+            </div>
+
+
+            <!-- ESTADO -->
+            @if (Model.Postulante.Estado == "ACTIVO")
+            {
+                <span class="elemento-status status-activo">
+                    Activo
+                </span>
+            }
+            else
+            {
+                <span class="elemento-status status-inactivo">
+                    Inactivo
+                </span>
+            }
+
+        </div>
+
+
+        <!-- =====================================
+             INFORMACIÓN GENERAL
+             ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="user-round"></i>
+
+                <span>
+                    Información personal
+                </span>
+
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+
+
+                <!-- NOMBRE -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Nombre
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Nombre
+                    </span>
+
+                </div>
+
+
+                <!-- APELLIDO -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Apellido
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Apellido
+                    </span>
+
+                </div>
+
+                <!-- CÓDIGO -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Código
+                    </span>
+
+                    <span class="detail-value elemento-detail-codigo">
+                        @Model.Postulante.Codigo
+                    </span>
+
+                </div>
+
+
+                <!-- DNI -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        DNI
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Dni
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- =====================================
+                 INFORMACIÓN DE CONTACTO
+                 ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="phone"></i>
+
+                <span>
+                    Información de contacto
+                </span>
+
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+
+                <!-- EMAIL -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Correo electrónico
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Email
+                    </span>
+
+                </div>
+
+
+                <!-- TELÉFONO -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Teléfono
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Telefono
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+        <!-- =====================================
+                 PERFIL PROFESIONAL
+                 ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="briefcase-business"></i>
+
+                <span>
+                    Perfil profesional
+                </span>
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+
+                <!-- PROFESIÓN -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Profesión
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.Profesion
+                    </span>
+
+                </div>
+
+
+                <!-- FECHA DE REGISTRO -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Fecha de Registro
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Postulante.FechaRegistro.ToString("dd/MM/yyyy")
+                    </span>
+
+                </div>
+
+                <!-- CV -->
+
+                <div class="elemento-detail-item elemento-detail-item-full">
+
+                    <span class="detail-label">
+                        CV
+                    </span>
+
+                    <span class="detail-value">
+
+                        @if (!string.IsNullOrEmpty(Model.Postulante.RutaCv))
+                        {
+                            <a href="@Model.Postulante.RutaCv"
+                               target="_blank"
+                               class="btn-ver-cv">
+
+                                <i data-lucide="file-text"></i>
+
+                                <span>
+                                    Ver CV
+                                </span>
+
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="detail-empty">
+                                No se ha registrado un CV.
+                            </span>
+                        }
+
+                    </span>
+
+                </div>
+
+                <!-- EXPERIENCIA -->
+
+                <div class="elemento-detail-item elemento-detail-item-full">
+
+                    <span class="detail-label">
+                        Experiencia
+                    </span>
+
+                    <span class="detail-value detail-value-text">
+                        @Model.Postulante.Experiencia
+                    </span>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+         HISTORIAL DE PARTICIPACIONES
+         ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="history"></i>
+
+                <span>
+                    Historial de participaciones
+                </span>
+
+            </div>
+
+            @if (Model.Participaciones.Any())
+            {
+                <div class="table-container-detail">
+
+                    <table class="elemento-table-detail">
+
+                        <thead>
+                            <tr>
+                                <th>Proceso</th>
+                                <th>Vacante</th>
+                                <th>Cliente</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var participacion
+                                in Model.Participaciones)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <span class="elemento-codigo">
+                                            @participacion.IdProcesoNavigation.Codigo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-cargo">
+                                        @participacion.IdProcesoNavigation.IdVacanteNavigation.Cargo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-fecha">
+                                        @participacion.IdProcesoNavigation.IdVacanteNavigation.IdClienteNavigation.RazonSocial
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @{
+                                            var estadoParticipacion =
+                                                    Enum.Parse<vpTalent.Enums.EstadoParticipacionProceso>(
+                                                        participacion.Estado);
+                                        }
+                                        @switch (estadoParticipacion)
+                                        {
+                                            case vpTalent.Enums.EstadoParticipacionProceso.POSTULADO:
+                                            <span class="elemento-status status-postulado ">
+                                                    Postulado
+                                            </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.ENTREVISTA_PROGRAMADA:
+                                                <span class="elemento-status status-entrevista">
+                                                    Entrevista
+                                                    programada
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.ENTREVISTADO:
+                                                <span class="elemento-status status-entrevistado">
+                                                    Entrevistado
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.EN_TERNA:
+                                                <span class="elemento-status status-terna">
+                                                    En terna
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.NO_INTERESADO:
+                                                <span class="elemento-status status-no-interesado">
+                                                    No interesado
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.DESCARTADO:
+                                                <span class="elemento-status status-descartado">
+                                                    Descartado
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.NO_SELECCIONADO:
+                                                <span class="elemento-status status-no-seleccionado">
+                                                    No seleccionado
+                                                </span>
+
+                                                break;
+                                            case vpTalent.Enums.EstadoParticipacionProceso.CONTRATADO
+:
+                                                <span class="elemento-status status-contratado">
+                                                    Contratado
+                                                </span>
+
+                                                break;
+                                        }
+                             
+
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-cantidad">
+                                        @participacion.FechaActualizacion.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @if (participacion.Entrevista.Any())
+                                        {
+                                            var entrevista = participacion.Entrevista
+                                                .OrderByDescending(e => e.IdEntrevista)
+                                                .First();
+
+                                            <a asp-controller="Entrevista"
+                                               asp-action="Details"
+                                               asp-route-id="@entrevista.IdEntrevista"
+                                               class="elemento-action-btn">
+                                                <i data-lucide="eye"></i>
+                                     
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="elemento-cantidad">—</span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="detail-empty">
+
+                    El postulante aún no ha participado
+                    en ningún proceso de selección.
+
+                </div>
+            }
+
+        </div>
+
+        <!-- =====================================
+             ACCIONES
+             ===================================== -->
+
+        <div class="elemento-detail-actions">
+
+            <div class="btns-actions">
+
+
+                @if (Model.Postulante.Estado == "ACTIVO")
+                {
+
+                    <!-- EDITAR -->
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Postulante.IdPostulante"
+                       class="btn-editar">
+
+                        <i data-lucide="pencil"></i>
+
+                        <span>
+                            Editar Postulante
+                        </span>
+
+                    </a>
+
+
+                    <!-- DESACTIVAR -->
+
+                    <form asp-controller="Postulante"
+                          asp-action="Desactivar"
+                          asp-route-id="@Model.Postulante.IdPostulante"
+                          method="post"
+                          class="form-confirmacion"
+                          data-accion="desactivar"
+                          data-postulante="@Model.Postulante.Nombre @Model.Postulante.Apellido">
+
+                        <button type="submit"
+                                class="btn-desactivar">
+
+                            <i data-lucide="trash-2"></i>
+
+                            <span>
+                                Desactivar Postulante
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                }
+                else
+                {
+
+                    <!-- ACTIVAR -->
+
+                    <form asp-controller="Postulante"
+                          asp-action="Activar"
+                          asp-route-id="@Model.Postulante.IdPostulante"
+                          method="post"
+                          class="form-confirmacion"
+                          data-accion="activar"
+                          data-postulante="@Model.Postulante.Nombre @Model.Postulante.Apellido">
+
+                        <button type="submit"
+                                class="btn-activar">
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            <span>
+                                Activar Postulante
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     MODAL DE CONFIRMACIÓN
+     ========================================= -->
+
+<div id="confirmModal"
+     class="confirm-modal">
+
+    <div class="confirm-modal-overlay"></div>
+
+
+    <div class="confirm-modal-content">
+
+        <div class="confirm-modal-icon">
+
+            <i data-lucide="triangle-alert"></i>
+
+        </div>
+
+
+        <h2 id="confirmTitle">
+            Confirmar acción
+        </h2>
+
+
+        <p id="confirmMessage">
+            ¿Está seguro de que desea realizar esta acción?
+        </p>
+
+
+        <div class="confirm-modal-actions">
+
+            <button type="button"
+                    id="btnCancelar"
+                    class="confirm-btn confirm-btn-cancelar">
+
+                Cancelar
+
+            </button>
+
+
+            <button type="button"
+                    id="btnConfirmar"
+                    class="confirm-btn confirm-btn-confirmar">
+
+                Confirmar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            lucide.createIcons();
+
+
+            const modal =
+                document.getElementById("confirmModal");
+
+            const btnCancelar =
+                document.getElementById("btnCancelar");
+
+            const btnConfirmar =
+                document.getElementById("btnConfirmar");
+
+            const confirmTitle =
+                document.getElementById("confirmTitle");
+
+            const confirmMessage =
+                document.getElementById("confirmMessage");
+
+
+            let formularioPendiente = null;
+
+
+            // =====================================
+            // ABRIR MODAL
+            // =====================================
+
+            document
+                .querySelectorAll(".form-confirmacion")
+                .forEach(form => {
+
+                    form.addEventListener("submit", function(event) {
+
+                        event.preventDefault();
+
+                        formularioPendiente = form;
+
+
+                        const accion =
+                            form.dataset.accion;
+
+                        const postulante =
+                            form.dataset.postulante;
+
+
+                        if (accion === "desactivar") {
+
+                            confirmTitle.textContent =
+                                "Desactivar postulante";
+
+                            confirmMessage.textContent =
+                                `¿Está seguro de que desea desactivar al postulante "${postulante}"?`;
+
+                            btnConfirmar.textContent =
+                                "Desactivar";
+
+                        }
+                        else {
+
+                            confirmTitle.textContent =
+                                "Activar postulante";
+
+                            confirmMessage.textContent =
+                                `¿Está seguro de que desea activar nuevamente al postulante "${postulante}"?`;
+
+                            btnConfirmar.textContent =
+                                "Activar";
+
+                        }
+
+
+                        modal.classList.add("active");
+
+                    });
+
+                });
+
+
+            // =====================================
+            // CANCELAR
+            // =====================================
+
+            btnCancelar.addEventListener(
+                "click",
+                function() {
+
+                    cerrarModal();
+
+                }
+            );
+
+
+            // =====================================
+            // CONFIRMAR
+            // =====================================
+
+            btnConfirmar.addEventListener(
+                "click",
+                function() {
+
+                    if (formularioPendiente) {
+
+                        formularioPendiente.submit();
+
+                    }
+
+                }
+            );
+
+
+            // =====================================
+            // CERRAR MODAL
+            // =====================================
+
+            function cerrarModal() {
+
+                modal.classList.remove("active");
+
+                formularioPendiente = null;
+
+            }
+
+
+            // =====================================
+            // CERRAR AL HACER CLIC FUERA
+            // =====================================
+
+            document
+                .querySelector(".confirm-modal-overlay")
+                .addEventListener(
+                    "click",
+                    function() {
+
+                        cerrarModal();
+
+                    }
+                );
+
+
+            // =====================================
+            // ESCAPE
+            // =====================================
+
+            document.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Escape" &&
+                        modal.classList.contains("active")
+                    ) {
+
+                        cerrarModal();
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+}

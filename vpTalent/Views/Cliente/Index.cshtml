@@ -1,0 +1,375 @@
+﻿@model vpTalent.ViewModel.ReporteClienteViewModel
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<link rel="stylesheet"
+      href="~/css/cliente.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+            <h1>Clientes</h1>
+            <p>
+                Gestión y seguimiento de los clientes registrados.
+            </p>
+        </div>
+
+        <a asp-controller="Cliente"
+           asp-action="Create"
+           class="btn-nuevo">
+            <i data-lucide="plus"></i>
+            <span>Nuevo Cliente</span>
+        </a>
+
+    </div>
+
+    <!-- =========================================
+     FILTROS DEL REPORTE
+     ========================================= -->
+
+    <div class="cliente-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="cliente-filtros-form">
+
+
+            <!-- =========================
+             BUSCADOR
+             ========================= -->
+
+            <div class="cliente-filtro">
+
+                <label>
+                    Buscar
+                </label>
+
+                <input type="text"
+                       name="texto"
+                       value="@Model.Texto"
+                       placeholder="Código, empresa, RUC, contacto..."
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- =========================
+             ESTADO
+             ========================= -->
+
+            <div class="cliente-filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value=""
+                            selected="@(string.IsNullOrEmpty(Model.Estado))">
+                        Todos
+                    </option>
+
+                    <option value="ACTIVO"
+                            selected="@(Model.Estado == "ACTIVO")">
+                        Activo
+                    </option>
+
+                    <option value="INACTIVO"
+                            selected="@(Model.Estado == "INACTIVO")">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================
+             ACCIONES
+             ========================= -->
+
+            <div class="cliente-filtros-acciones">
+
+                <button type="submit"
+                        class="cliente-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="cliente-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+    <div class="elemento-card">
+        @if (Model.Clientes == null || !Model.Clientes.Any())
+        {
+            <!-- =====================================
+                 ESTADO VACÍO
+                 ===================================== -->
+            <div class="elemento-empty">
+
+                <div class="elemento-empty-icon">
+                    <i data-lucide="building-2"></i>
+                </div>
+                <h3>
+                    No hay clientes registrados
+                </h3>
+                <p>
+                    Registra un nuevo cliente para comenzar.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <!-- =====================================
+                 TABLA
+                 ===================================== -->
+
+            <div class="table-container">
+
+                <table class="elemento-table">
+                    <!-- Encabezado -->
+                    <thead>
+                        <tr>
+                            <th>CÓDIGO</th>
+                            <th>EMPRESA</th>
+                            <th>CONTACTO</th>
+                            <th>CARGO</th>
+                            <th>EMAIL</th>
+                            <th>TELÉFONO</th>
+                            <th class="acciones-header">
+                                ESTADO</th>
+                            <th class="acciones-header">
+                                ACCIONES
+                            </th>
+                        </tr>
+                    </thead>
+                    <!-- Cuerpo -->
+                    <tbody>
+                        @foreach (var cliente in Model.Clientes)
+                        {
+                            <tr>
+                                <!-- CÓDIGO-->
+                                <td>
+                                    <span class="elemento-codigo">
+                                        @cliente.Codigo
+                                    </span>
+                                </td>
+
+                                <!-- EMPRESA -->
+                                <td>
+                                    <span class="elemento-empresa">
+                                        @cliente.RazonSocial
+                                    </span>
+                                </td>
+
+                                <!-- CONTACTO -->
+                                <td>
+                                    <span class="elemento-contacto">
+                                        @cliente.Contacto
+                                    </span>
+                                </td>
+
+                                <!-- CARGO -->
+                                <td>
+                                    <span class="elemento-cargo">
+                                        @cliente.CargoContacto
+                                    </span>
+                                </td>
+
+                                <!-- EMAIL -->
+                                <td>
+                                    <span class="elemento-email">
+                                        @cliente.Email
+                                    </span>
+                                </td>
+
+                                <!-- TELÉFONO -->
+                                <td>
+                                    <span class="elemento-telefono">
+                                        @cliente.Telefono
+                                    </span>
+                                </td>
+
+                                <!-- ESTADO -->
+                                <td>
+                                    @if (cliente.Estado == "ACTIVO")
+                                    { 
+                                       <div class="elemento-acciones">
+                                            <span class="elemento-status status-activo">
+                                                Activo
+                                            </span>
+                                       </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="elemento-acciones">
+                                            <span class="elemento-status status-inactivo">
+                                                Inactivo
+                                            </span>
+                                        </div>
+                                    }
+                                </td>
+
+                                <!-- ACCIONES -->
+                                <td>
+                                    <div class="elemento-acciones">
+
+                                        <!-- VER -->
+                                        <a asp-controller="Cliente"
+                                           asp-action="Details"
+                                           asp-route-id="@cliente.IdCliente"
+                                           class="elemento-action-btn"
+                                           title="Ver detalle">
+                                            <i data-lucide="eye"></i>
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =====================================
+                 CONTADOR
+                 ===================================== -->
+            @if (Model.TotalRegistros > 0)
+            {
+                <div class="cliente-paginacion">
+
+                    <div class="cliente-paginacion-info">
+
+                        Mostrando
+
+                        <strong>
+                            @(((Model.PaginaActual - 1)
+                                * Model.TamanoPagina) + 1)
+                        </strong>
+
+                        -
+
+                        <strong>
+                            @Math.Min(
+                                Model.PaginaActual * Model.TamanoPagina,
+                                Model.TotalRegistros)
+                        </strong>
+
+                        de
+
+                        <strong>
+                            @Model.TotalRegistros
+                        </strong>
+
+                        clientes
+
+                    </div>
+
+
+                    <div class="cliente-paginacion-controles">
+                        @if (Model.PaginaActual > 1)
+                        {
+                            <a class="cliente-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   page = Model.PaginaActual - 1
+                               })">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </a>
+                        }
+
+
+                        @for (
+                            int pagina = 1;
+                            pagina <= Model.TotalPaginas;
+                            pagina++)
+                        {
+                            <a class="cliente-pagina-btn
+                                @(pagina == Model.PaginaActual
+                                 ? "pagina-activa"
+                                 : "")"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   page = pagina
+                               })">
+
+                                @pagina
+
+                            </a>
+                        }
+
+
+                        @if (Model.PaginaActual < Model.TotalPaginas)
+                        {
+                            <a class="cliente-pagina-btn"
+                               href="@Url.Action("Index", new
+                               {
+                                   texto = Model.Texto,
+                                   estado = Model.Estado,
+                                   page = Model.PaginaActual + 1
+                               })">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+}

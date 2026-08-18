@@ -1,0 +1,3664 @@
+﻿/* =========================================================
+   PROCESO.CSS
+   VP TALENT
+   ========================================================= */
+/* =========================================================
+   =========================================================
+   PROCESOS DE SELECCIÓN - INDEX
+   =========================================================
+   ========================================================= */
+
+
+/* =========================================================
+   PÁGINA
+   ========================================================= */
+
+.elemento-page {
+    min-height: 100vh;
+    padding: 24px;
+    background: #f7f8fa;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.elemento-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+    .elemento-header h1 {
+        margin: 0;
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .elemento-header p {
+        margin: 5px 0 0;
+        color: #98a2b3;
+        font-size: 13px;
+    }
+
+
+/* =========================================================
+   CARD DE LA TABLA
+   ========================================================= */
+
+.elemento-table-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+
+/* =========================================================
+   CONTENEDOR DE TABLA
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   TABLA
+   ========================================================= */
+
+.elemento-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+    .elemento-table th:nth-child(1),
+    .elemento-table td:nth-child(1) {
+        width: 9%;
+    }
+
+    .elemento-table th:nth-child(2),
+    .elemento-table td:nth-child(2) {
+        width: 17%;
+    }
+
+    .elemento-table th:nth-child(3),
+    .elemento-table td:nth-child(3) {
+        width: 17%;
+    }
+
+    .elemento-table th:nth-child(4),
+    .elemento-table td:nth-child(4) {
+        width: 17%;
+    }
+
+    .elemento-table th:nth-child(5),
+    .elemento-table td:nth-child(5) {
+        width: 14%;
+        text-align: center;
+    }
+
+    .elemento-table th:nth-child(6),
+    .elemento-table td:nth-child(6) {
+        width: 9%;
+        text-align: center;
+    }
+
+    .elemento-table th:nth-child(7),
+    .elemento-table td:nth-child(7) {
+        width: 11%;
+        text-align: center;
+    }
+
+    .elemento-table th:nth-child(8),
+    .elemento-table td:nth-child(8) {
+        width: 14%;
+        text-align: center;
+    }
+
+    /* =========================================================
+   HEADER TABLA
+   ========================================================= */
+
+    .elemento-table thead {
+        background: #ffffff;
+    }
+
+    .elemento-table th {
+        height: 46px;
+        padding: 0 14px;
+        border-bottom: 1px solid #eeeeee;
+        color: #667085;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+        .elemento-table th.acciones-header {
+            text-align: center;
+        }
+
+
+    /* =========================================================
+   CUERPO TABLA
+   ========================================================= */
+
+    .elemento-table tbody tr {
+        transition: background 0.15s ease;
+    }
+
+        .elemento-table tbody tr:hover {
+            background: #fafaff;
+        }
+
+    .elemento-table td {
+        height: 62px;
+        padding: 0 14px;
+        border-bottom: 1px solid #f1f2f4;
+        color: #344054;
+        vertical-align: middle;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .elemento-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+/* =========================================================
+   CÓDIGO DEL PROCESO
+   ========================================================= */
+
+.elemento-codigo {
+    color: #7048ed;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   VACANTE
+   ========================================================= */
+
+.elemento-vacante {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.elemento-vacante-codigo {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elemento-vacante-cargo {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   RESPONSABLE
+   ========================================================= */
+
+.elemento-responsable {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elemento-sin-dato {
+    color: #98a2b3;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FECHAS
+   ========================================================= */
+
+.elemento-fecha {
+    color: #667085;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   CANTIDAD DE CANDIDATOS
+   ========================================================= */
+
+.elemento-cantidad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #f2f4f7;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   ESTADOS DEL INDEX
+   ========================================================= */
+
+.elemento-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 86px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+    /* ABIERTO */
+
+    .elemento-status.status-abierto {
+        background: #ecfdf3;
+        color: #027a48;
+    }
+
+
+    /* EN SELECCIÓN */
+
+    .elemento-status.status-seleccion {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+
+    /* EN ENTREVISTA */
+
+    .elemento-status.status-entrevista {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+
+    /* TERNA */
+
+    .elemento-status.status-terna {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+
+    /* EVALUACIÓN CLIENTE */
+
+    .elemento-status.status-evaluacion {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+
+    /* CERRADO */
+
+    .elemento-status.status-cerrado {
+        background: #f2f4f7;
+        color: #475467;
+    }
+
+
+    /* CANCELADO */
+
+    .elemento-status.status-cancelado {
+        background: #fef3f2;
+        color: #b42318;
+    }
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.elemento-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.elemento-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 30px;
+    padding: 10px;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    background: #7048ed;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    gap: 6px;
+}
+
+    .elemento-action-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.8;
+    }
+
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.elemento-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 40px;
+    text-align: center;
+}
+
+.elemento-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .elemento-empty-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+.elemento-empty h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.elemento-empty p {
+    margin: 6px 0 18px;
+    color: #98a2b3;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE INDEX
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .elemento-page {
+        padding: 16px;
+    }
+
+    .elemento-header {
+        margin-bottom: 14px;
+    }
+
+        .elemento-header h1 {
+            font-size: 17px;
+        }
+
+        .elemento-header p {
+            font-size: 12px;
+        }
+
+    .elemento-table {
+        min-width: 1000px;
+    }
+
+        .elemento-table th {
+            height: 42px;
+            padding: 0 12px;
+            font-size: 11px;
+        }
+
+        .elemento-table td {
+            height: 56px;
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+    .elemento-status {
+        height: 26px;
+        min-width: 80px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   GESTIONAR PROCESO
+   ========================================================= */
+
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ========================================================= */
+
+.proceso-gestion-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #344054;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.proceso-gestion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.proceso-gestion-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.proceso-gestion-title {
+    min-width: 0;
+}
+
+.proceso-gestion-title-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+    .proceso-gestion-title h1,
+    .proceso-gestion-title-main h1 {
+        margin: 2px 0 3px;
+        color: #1f2937;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+.proceso-gestion-title p {
+    margin: 0;
+    color: #98a2b3;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BOTÓN VOLVER
+   ========================================================= */
+
+.proceso-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #dfe3ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #667085;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+    .proceso-back-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 1.8;
+    }
+
+    .proceso-back-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+
+/* =========================================================
+   BOTÓN VER DETALLE
+   ========================================================= */
+
+.proceso-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #667085;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+    .proceso-detail-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 1.8;
+    }
+
+    .proceso-detail-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+
+/* =========================================================
+   ESTADO DEL PROCESO
+   ========================================================= */
+
+.proceso-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+    .proceso-status-badge.status-abierto {
+        background: #ecfdf3;
+        color: #027a48;
+    }
+
+    .proceso-status-badge.status-busqueda {
+        background: #f3edff;
+        color: #7048ed;
+    }
+
+    .proceso-status-badge.status-evaluacion {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .proceso-status-badge.status-cerrado {
+        background: #f2f4f7;
+        color: #475467;
+    }
+
+    .proceso-status-badge.status-cancelado {
+        background: #fef3f2;
+        color: #b42318;
+    }
+
+    .proceso-status-badge.status-default {
+        background: #f2f4f7;
+        color: #475467;
+    }
+
+
+/* =========================================================
+   INFORMACIÓN SUPERIOR
+   ========================================================= */
+
+.proceso-info-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    overflow: hidden;
+}
+
+.proceso-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 15px 16px;
+    border-right: 1px solid #f1f2f4;
+}
+
+    .proceso-info-item:last-child {
+        border-right: none;
+    }
+
+.proceso-info-label {
+    color: #98a2b3;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.proceso-info-value {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   LAYOUT PRINCIPAL
+   50% VACANTE / 50% PROCESO
+   ========================================================= */
+
+.proceso-gestion-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    width: 100%;
+    align-items: start;
+}
+
+
+/* =========================================================
+   DETALLE DEL PROCESO
+   ========================================================= */
+
+.proceso-detail-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    overflow: hidden;
+}
+
+.proceso-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+}
+
+.proceso-detail-header-main {
+    min-width: 0;
+}
+
+.proceso-detail-kicker {
+    display: block;
+    margin-bottom: 5px;
+    color: #7048ed;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.proceso-detail-header h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.proceso-detail-header p {
+    margin: 5px 0 0;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.proceso-detail-header-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.proceso-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .proceso-detail-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke-width: 1.8;
+    }
+
+
+.proceso-detail-section-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 16px 20px 10px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+    .proceso-detail-section-title svg {
+        width: 15px;
+        height: 15px;
+        color: #7048ed;
+        stroke-width: 1.8;
+    }
+
+.proceso-detail-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.proceso-detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px 16px;
+}
+.proceso-detail-field-full{
+    grid-column: 1 / -1;
+
+}
+
+
+.proceso-detail-field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+    .proceso-detail-field-label svg {
+        width: 14px;
+        height: 14px;
+        color: #7048ed;
+        stroke-width: 1.8;
+    }
+
+.proceso-detail-field strong {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.proceso-detail-note {
+    margin: 0 20px 16px;
+    padding: 12px 14px;
+    background: #faf9ff;
+    border: 1px solid #eeeaff;
+    border-radius: 8px;
+}
+
+    .proceso-detail-note p {
+        margin: 7px 0 0;
+        color: #667085;
+        font-size: 11px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+.proceso-associated-header {
+    padding: 0 20px 10px;
+}
+
+    .proceso-associated-header > div {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .proceso-associated-header strong {
+        color: #1f2937;
+        font-size: 14px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .proceso-associated-header span {
+        color: #98a2b3;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+/* =========================================================
+   COLUMNA DERECHA
+   ========================================================= */
+
+.proceso-process-tabs-card {
+    min-width: 0;
+}
+
+
+    /* =========================================================
+       TABS
+       ========================================================= */
+
+    .proceso-process-tabs-card .proceso-tabs {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 4px;
+        margin: 0 0 12px;
+        padding: 4px;
+        background: #ffffff;
+        border: 1px solid #eeeeee;
+        border-radius: 9px;
+        box-sizing: border-box;
+    }
+
+    .proceso-process-tabs-card .proceso-tab {
+        flex: 1;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #667085;
+        font-family: inherit;
+        font-size: 11px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+        .proceso-process-tabs-card .proceso-tab svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .proceso-process-tabs-card .proceso-tab:hover {
+            background: #f7f5ff;
+            color: #7048ed;
+        }
+
+        .proceso-process-tabs-card .proceso-tab.active {
+            background: #f1edff;
+            color: #7048ed;
+            font-weight: 500;
+        }
+
+.proceso-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #f2f4f7;
+    color: #667085;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.proceso-process-tabs-card .proceso-tab.active .proceso-tab-count {
+    background: #ffffff;
+    color: #7048ed;
+}
+
+
+/* =========================================================
+   CONTENIDO TABS
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-tab-content {
+    display: none;
+}
+
+    .proceso-process-tabs-card .proceso-tab-content.active {
+        display: block;
+    }
+
+
+/* =========================================================
+   CARD DEL CONTENIDO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-section-card {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   HEADER DEL CONTENIDO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+    .proceso-process-tabs-card .proceso-section-header h2 {
+        margin: 0;
+        color: #1f2937;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .proceso-process-tabs-card .proceso-section-header p {
+        margin: 4px 0 0;
+        color: #98a2b3;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+
+/* =========================================================
+   BOTONES DEL PROCESO
+   ========================================================= */
+
+.proceso-primary-btn,
+.proceso-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.proceso-primary-btn {
+    border: 1px solid #7048ed;
+    background: #7048ed;
+    color: #ffffff;
+}
+
+    .proceso-primary-btn:hover {
+        background: #633bdc;
+        border-color: #633bdc;
+        color: #ffffff;
+    }
+
+.proceso-secondary-btn {
+    border: 1px solid #dfe3ea;
+    background: #ffffff;
+    color: #667085;
+}
+
+    .proceso-secondary-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+    .proceso-primary-btn svg,
+    .proceso-secondary-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+
+/* =========================================================
+   LISTA DE CANDIDATOS
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidates-list {
+    width: 100%;
+    max-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.proceso-process-tabs-card .proceso-candidate-row {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr auto auto);
+    align-items: center;
+    gap: 10px;
+    min-height: 70px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f1f2f4;
+    transition: background 0.15s ease;
+}
+
+.proceso-process-tabs-card .proceso-candidate-row-final {
+    grid-template-columns: repeat(1, 1fr auto auto auto);
+}
+
+
+    .proceso-process-tabs-card .proceso-candidate-row-final .proceso-candidate-actions {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+
+.proceso-process-tabs-card .proceso-candidate-row:last-child {
+    border-bottom: none;
+}
+
+.proceso-process-tabs-card .proceso-candidate-row:hover {
+    background: #fafaff;
+}
+
+
+/* =========================================================
+   CANDIDATO - INFORMACIÓN
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.proceso-process-tabs-card .proceso-candidate-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .proceso-process-tabs-card .proceso-candidate-avatar svg {
+        width: 17px;
+        height: 17px;
+    }
+
+.proceso-process-tabs-card .proceso-candidate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+    .proceso-process-tabs-card .proceso-candidate-info h3 {
+        margin: 0;
+        color: #344054;
+        font-size: 12px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-info span {
+        color: #667085;
+        font-size: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-info small {
+        color: #98a2b3;
+        font-size: 9px;
+    }
+
+
+/* =========================================================
+   ESTADO CANDIDATO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-status {
+    display: flex;
+    align-items: center;
+}
+
+.proceso-process-tabs-card .proceso-candidate-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 14px;
+    background: #f2f4f7;
+    color: #475467;
+    font-size: 9px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   FECHA
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-date {
+    display: none;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.proceso-process-tabs-card .proceso-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #667085;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .proceso-process-tabs-card .proceso-icon-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke-width: 1.8;
+    }
+
+    .proceso-process-tabs-card .proceso-icon-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.proceso-process-tabs-card .proceso-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .proceso-process-tabs-card .proceso-empty-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+.proceso-process-tabs-card .proceso-empty-state h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.proceso-process-tabs-card .proceso-empty-state p {
+    max-width: 340px;
+    margin: 6px 0 0;
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TERNA
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-terna-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    max-height: 620px;
+    overflow-y: auto;
+}
+
+.proceso-process-tabs-card .proceso-terna-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 22px 14px 14px;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: center;
+    transition: all 0.15s ease;
+}
+
+    .proceso-process-tabs-card .proceso-terna-card:hover {
+        border-color: #d9d0ff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035);
+    }
+
+.proceso-process-tabs-card .proceso-terna-number {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #f1edff;
+    color: #7048ed;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.proceso-process-tabs-card .proceso-terna-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 9px;
+    border-radius: 50%;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .proceso-process-tabs-card .proceso-terna-avatar svg {
+        width: 20px;
+        height: 20px;
+    }
+
+.proceso-process-tabs-card .proceso-terna-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+}
+
+    .proceso-process-tabs-card .proceso-terna-info h3 {
+        max-width: 100%;
+        margin: 0;
+        color: #344054;
+        font-size: 12px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .proceso-terna-info span {
+        color: #667085;
+        font-size: 10px;
+    }
+
+    .proceso-process-tabs-card .proceso-terna-info small {
+        max-width: 100%;
+        color: #98a2b3;
+        font-size: 9px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.proceso-process-tabs-card .proceso-terna-actions {
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f2f4;
+}
+
+.proceso-process-tabs-card .proceso-terna-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #7048ed;
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .proceso-process-tabs-card .proceso-terna-view:hover {
+        color: #633bdc;
+    }
+
+    .proceso-process-tabs-card .proceso-terna-view svg {
+        width: 13px;
+        height: 13px;
+    }
+
+
+/* =========================================================
+   CONTADOR TERNA
+   ========================================================= */
+
+.proceso-terna-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+    .proceso-terna-counter strong {
+        color: #7048ed;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .proceso-terna-counter span {
+        color: #98a2b3;
+        font-size: 11px;
+    }
+
+
+/* =========================================================
+   ACCIONES INFERIORES
+   ========================================================= */
+
+.proceso-bottom-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.proceso-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #667085;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+    .proceso-back-link:hover {
+        color: #7048ed;
+    }
+
+    .proceso-back-link svg {
+        width: 14px;
+        height: 14px;
+    }
+
+
+/* =========================================================
+   TABLA ENTREVISTAS
+   ========================================================= */
+
+.proceso-process-tabs-card .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.proceso-process-tabs-card .elemento-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+    .proceso-process-tabs-card .elemento-table th {
+        padding: 11px 12px;
+        background: #fafafa;
+        border-bottom: 1px solid #eeeeee;
+        color: #98a2b3;
+        font-size: 10px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .elemento-table td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #f1f2f4;
+        color: #667085;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .elemento-table tbody tr:hover {
+        background: #fafaff;
+    }
+
+.proceso-process-tabs-card .acciones-header {
+    text-align: right;
+}
+
+
+/* =========================================================
+   RESPONSIVE GESTIONAR
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .proceso-gestion-workspace {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-status {
+        display: none;
+    }
+
+    .proceso-process-tabs-card .proceso-terna-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .proceso-gestion-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-detail-card,
+    .proceso-process-tabs-card {
+        width: 100%;
+    }
+
+        .proceso-process-tabs-card .proceso-candidate-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        .proceso-process-tabs-card .proceso-candidate-status {
+            display: flex;
+        }
+}
+
+
+@media (max-width: 768px) {
+
+    .proceso-gestion-page {
+        padding: 16px;
+    }
+
+    .proceso-gestion-header {
+        align-items: flex-start;
+    }
+
+    .proceso-gestion-title-main {
+        align-items: flex-start;
+    }
+
+        .proceso-gestion-title-main h1 {
+            font-size: 18px;
+        }
+
+    .proceso-info-card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .proceso-info-item:nth-child(even) {
+        border-right: none;
+    }
+
+    .proceso-info-item:nth-child(3) {
+        border-right: 1px solid #f1f2f4;
+    }
+
+    .proceso-detail-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-detail-field,
+    .proceso-detail-field:nth-child(odd) {
+        border-right: none;
+        border-bottom: 1px solid #f1f2f4;
+    }
+
+        .proceso-detail-field:last-child {
+            border-bottom: none;
+        }
+
+    .proceso-vacante-conditions {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-vacante-condition {
+        border-right: none;
+        border-bottom: 1px solid #f1f2f4;
+    }
+
+        .proceso-vacante-condition:last-child {
+            border-bottom: none;
+        }
+
+    .proceso-vacante-dates {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-vacante-date-item:first-child {
+        border-right: none;
+        border-bottom: 1px solid #f1f2f4;
+    }
+
+    .proceso-process-tabs-card .proceso-tabs {
+        overflow-x: auto;
+    }
+
+    .proceso-process-tabs-card .proceso-tab {
+        flex: 1 0 auto;
+        white-space: nowrap;
+    }
+
+    .proceso-process-tabs-card .proceso-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .proceso-process-tabs-card .proceso-primary-btn {
+        width: 100%;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-status,
+    .proceso-process-tabs-card .proceso-candidate-date {
+        display: none;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-actions {
+        justify-content: flex-start;
+    }
+
+    .proceso-process-tabs-card .proceso-terna-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-bottom-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .proceso-secondary-btn {
+        justify-content: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .proceso-gestion-header {
+        flex-direction: column;
+    }
+
+    .proceso-gestion-header-right {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .proceso-gestion-title-main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .proceso-info-card {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-info-item,
+    .proceso-info-item:nth-child(3),
+    .proceso-info-item:nth-child(even) {
+        border-right: none;
+        border-bottom: 1px solid #f1f2f4;
+    }
+
+        .proceso-info-item:last-child {
+            border-bottom: none;
+        }
+
+    .proceso-vacante-detail-header {
+        padding: 16px;
+    }
+
+    .proceso-vacante-description {
+        padding: 16px;
+    }
+
+    .proceso-process-tabs-card .proceso-tabs {
+        width: 100%;
+    }
+
+    .proceso-process-tabs-card .proceso-tab {
+        padding: 0 7px;
+        font-size: 10px;
+    }
+
+        .proceso-process-tabs-card .proceso-tab svg {
+            width: 14px;
+            height: 14px;
+        }
+
+    .proceso-process-tabs-card .proceso-tab-count {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   =========================================================
+   AGREGAR CANDIDATOS
+   =========================================================
+   ========================================================= */
+
+
+/* =========================================================
+   BOTÓN VOLVER
+   ========================================================= */
+
+.elemento-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #667085;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+    .elemento-back-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 1.8;
+    }
+
+    .elemento-back-btn:hover {
+        background: #f7f5ff;
+        border-color: #d9d0ff;
+        color: #7048ed;
+    }
+
+
+/* =========================================================
+   LAYOUT PRINCIPAL
+   ========================================================= */
+
+.agregar-candidatos-layout {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 16px;
+    width: 100%;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   PANEL IZQUIERDO
+   ========================================================= */
+
+.agregar-candidatos-list-panel {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+
+/* =========================================================
+   PANEL DERECHO
+   ========================================================= */
+
+.agregar-candidatos-detail-panel {
+    min-width: 0;
+    min-height: 650px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+
+/* =========================================================
+   BUSCADOR
+   ========================================================= */
+
+.candidatos-search {
+    padding: 16px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+    .candidatos-search form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+.candidatos-search-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+    .candidatos-search-box input {
+        width: 100%;
+        height: 34px;
+        padding: 0 10px 0 34px;
+        border: 1px solid #dfe3ea;
+        border-radius: 7px;
+        background: #ffffff;
+        color: #344054;
+        font-family: inherit;
+        font-size: 11px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+        .candidatos-search-box input:focus {
+            border-color: #c7b9ff;
+            box-shadow: 0 0 0 2px #f1edff;
+        }
+
+    .candidatos-search-box svg {
+        position: absolute;
+        top: 50%;
+        left: 11px;
+        width: 15px;
+        height: 15px;
+        color: #98a2b3;
+        transform: translateY(-50%);
+    }
+
+.candidatos-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #7048ed;
+    border-radius: 7px;
+    background: #7048ed;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .candidatos-search-btn:hover {
+        background: #603bd8;
+        border-color: #603bd8;
+    }
+
+    .candidatos-search-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+
+/* =========================================================
+   CABECERA LISTA
+   ========================================================= */
+
+.candidatos-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+    .candidatos-list-header h2 {
+        margin: 0;
+        color: #344054;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .candidatos-list-header p {
+        margin: 5px 0 0;
+        color: #98a2b3;
+        font-size: 12px;
+    }
+
+.candidatos-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #f2f4f7;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.candidatos-list {
+    max-height: 570px;
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   ITEM CANDIDATO
+   ========================================================= */
+
+.candidato-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 70px;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #f1f2f4;
+    background: #ffffff;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    box-sizing: border-box;
+}
+
+    .candidato-item:last-child {
+        border-bottom: none;
+    }
+
+    .candidato-item:hover {
+        background: #fafaff;
+    }
+
+    .candidato-item.selected {
+        background: #f7f5ff;
+        box-shadow: inset 3px 0 0 #7048ed;
+    }
+
+
+/* =========================================================
+   INFORMACIÓN CANDIDATO
+   ========================================================= */
+
+.candidato-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.candidato-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .candidato-avatar svg {
+        width: 17px;
+        height: 17px;
+    }
+
+.candidato-data {
+    min-width: 0;
+}
+
+.candidato-nombre {
+    overflow: hidden;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.candidato-profesion {
+    margin-top: 3px;
+    overflow: hidden;
+    color: #98a2b3;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.candidato-arrow {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    color: #98a2b3;
+}
+
+.candidato-item.selected .candidato-arrow {
+    color: #7048ed;
+}
+
+
+/* =========================================================
+   PANEL DETALLE - VACÍO
+   ========================================================= */
+
+.candidato-detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 650px;
+    padding: 40px;
+    text-align: center;
+}
+
+.candidato-detail-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .candidato-detail-empty-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+.candidato-detail-empty h2 {
+    margin: 0;
+    color: #344054;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.candidato-detail-empty p {
+    max-width: 390px;
+    margin: 7px 0 0;
+    color: #98a2b3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   DETALLE CANDIDATO
+   ========================================================= */
+
+.candidato-detail {
+    width: 100%;
+}
+
+
+/* =========================================================
+   HEADER DETALLE
+   ========================================================= */
+
+.candidato-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.candidato-detail-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .candidato-detail-avatar svg {
+        width: 22px;
+        height: 22px;
+    }
+
+.candidato-detail-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.candidato-detail-header h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   SECCIONES DETALLE
+   ========================================================= */
+
+.candidato-detail-section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f2f4;
+}
+
+    .candidato-detail-section h3 {
+        margin: 0 0 14px;
+        color: #344054;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   GRID INFORMACIÓN
+   ========================================================= */
+
+.candidato-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+}
+
+.candidato-detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+    .candidato-detail-field span {
+        color: #98a2b3;
+        font-size: 11px;
+    }
+
+    .candidato-detail-field strong {
+        overflow: hidden;
+        color: #344054;
+        font-size: 13px;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+/* =========================================================
+   EXPERIENCIA
+   ========================================================= */
+
+.candidato-detail-experience {
+    padding: 12px 14px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+
+/* =========================================================
+   CV
+   ========================================================= */
+
+.candidato-detail-cv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+}
+
+    .candidato-detail-cv > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+    }
+
+        .candidato-detail-cv > div svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: #7048ed;
+        }
+
+        .candidato-detail-cv > div span {
+            color: #344054;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+.candidato-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #667085;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+    .candidato-cv-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+    .candidato-cv-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+
+/* =========================================================
+   ACCIÓN AGREGAR
+   ========================================================= */
+
+.candidato-detail-action {
+    display: flex;
+    justify-content: flex-end;
+    padding: 18px 24px;
+}
+
+    .candidato-detail-action form {
+        margin: 0;
+    }
+
+.candidato-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid #7048ed;
+    border-radius: 7px;
+    background: #7048ed;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+    .candidato-add-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .candidato-add-btn:hover:not(:disabled) {
+        background: #603bd8;
+        border-color: #603bd8;
+    }
+
+    .candidato-add-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+
+/* =========================================================
+   RESPONSIVE AGREGAR CANDIDATOS
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .agregar-candidatos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .agregar-candidatos-detail-panel {
+        min-height: auto;
+    }
+
+    .candidato-detail-empty {
+        min-height: 350px;
+    }
+
+    .candidatos-list {
+        max-height: 400px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .agregar-candidatos-layout {
+        gap: 12px;
+    }
+
+    .candidatos-search {
+        padding: 12px;
+    }
+
+        .candidatos-search form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+    .candidatos-search-btn {
+        width: 100%;
+    }
+
+    .candidato-detail-header {
+        padding: 18px;
+    }
+
+    .candidato-detail-section {
+        padding: 18px;
+    }
+
+    .candidato-detail-action {
+        padding: 16px 18px;
+    }
+
+    .candidato-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   MODAL - REGISTRAR ENTREVISTA
+   ========================================================= */
+
+.proceso-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+    .proceso-modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.proceso-modal {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #eaecf0;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(16, 24, 40, 0.18);
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+
+.proceso-modal-overlay.active .proceso-modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.proceso-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.proceso-modal-kicker {
+    display: block;
+    margin-bottom: 5px;
+    color: #7048ed;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.proceso-modal-header h2 {
+    margin: 0;
+    color: #1d2939;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.proceso-modal-header p {
+    margin: 5px 0 0;
+    color: #98a2b3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CERRAR
+   ========================================================= */
+
+.proceso-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #667085;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+    .proceso-modal-close:hover {
+        background: #f2f4f7;
+        color: #344054;
+    }
+
+    .proceso-modal-close svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+/* =========================================================
+   CANDIDATO SELECCIONADO
+   ========================================================= */
+
+.proceso-modal-candidate {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 24px;
+    padding: 13px 14px;
+    border: 1px solid #e9e5ff;
+    border-radius: 9px;
+    background: #faf9ff;
+}
+
+.proceso-modal-candidate-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #eee9ff;
+    color: #7048ed;
+}
+
+    .proceso-modal-candidate-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+.proceso-modal-candidate div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.proceso-modal-candidate span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.proceso-modal-candidate strong {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.proceso-modal-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 24px;
+}
+
+.proceso-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hora-entrevista-group {
+    display: flex;
+    gap: 20px;
+}
+
+
+.proceso-modal-field-full {
+    grid-column: 1 / -1;
+}
+
+.proceso-modal-field label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.proceso-modal-field input,
+.proceso-modal-field select,
+.proceso-modal-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344054;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.proceso-modal-field input,
+.proceso-modal-field select {
+    height: 40px;
+    padding: 0 11px;
+}
+
+.proceso-modal-field textarea {
+    min-height: 90px;
+    padding: 10px 11px;
+    resize: vertical;
+}
+
+    .proceso-modal-field input:focus,
+    .proceso-modal-field select:focus,
+    .proceso-modal-field textarea:focus {
+        border-color: #9b82ed;
+        box-shadow: 0 0 0 3px rgba(112, 72, 237, 0.08);
+    }
+
+    .proceso-modal-field input::placeholder,
+    .proceso-modal-field textarea::placeholder {
+        color: #b0b7c3;
+    }
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.proceso-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 16px 24px;
+    border-top: 1px solid #f0f1f3;
+}
+
+    .proceso-modal-footer .proceso-secondary-btn,
+    .proceso-modal-footer .proceso-primary-btn {
+        min-height: 38px;
+    }
+
+
+/* =========================================================
+   BLOQUEAR SCROLL DEL BODY
+   ========================================================= */
+
+body.proceso-modal-open {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .proceso-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .proceso-modal {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: 14px 14px 0 0;
+    }
+
+    .proceso-modal-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-modal-field-full {
+        grid-column: auto;
+    }
+
+    .proceso-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+        .proceso-modal-footer button {
+            width: 100%;
+        }
+}
+
+
+/* =========================================================
+   GESTIONAR PROCESO
+   NUEVO FLUJO POR ETAPAS
+   ========================================================= */
+
+
+/* =========================================================
+   BADGE DE CANDIDATO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   BOTONES DE ACCIÓN
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-primary-btn,
+.proceso-process-tabs-card .proceso-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+
+/* =========================================================
+   BOTÓN PRINCIPAL
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-primary-btn {
+    border: 1px solid #7048ed;
+    background: #7048ed;
+    color: #ffffff;
+}
+
+    .proceso-process-tabs-card .proceso-primary-btn:hover {
+        background: #633bdc;
+        border-color: #633bdc;
+    }
+
+
+/* =========================================================
+   BOTÓN SECUNDARIO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-secondary-btn {
+    border: 1px solid #dfe3ea;
+    background: #ffffff;
+    color: #667085;
+}
+
+    .proceso-process-tabs-card .proceso-secondary-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+
+/* =========================================================
+   FORMULARIOS INLINE
+   ========================================================= */
+
+.proceso-inline-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   BOTÓN DE ACCIÓN PELIGROSO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-icon-btn-danger {
+    color: #b42318;
+    border-color: #f0d0cd;
+}
+
+    .proceso-process-tabs-card .proceso-icon-btn-danger:hover {
+        color: #b42318;
+        background: #fef3f2;
+        border-color: #e7b7b2;
+    }
+
+
+/* =========================================================
+   FILA DE CANDIDATO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-row {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   INFORMACIÓN DEL CANDIDATO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-main {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   FECHA DEL CANDIDATO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-candidate-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 95px;
+}
+
+    .proceso-process-tabs-card .proceso-candidate-date span {
+        color: #98a2b3;
+        font-size: 9px;
+    }
+
+    .proceso-process-tabs-card .proceso-candidate-date strong {
+        color: #344054;
+        font-size: 10px;
+        font-weight: 500;
+        white-space: nowrap;
+        display: flex;
+        flex-direction: column;
+    }
+
+
+/* =========================================================
+   CONTADOR DE TABS
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-tab-count {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ESTADOS ESPECÍFICOS
+   ========================================================= */
+
+.proceso-process-tabs-card
+.proceso-candidate-badge {
+    border: 1px solid transparent;
+}
+
+
+/* REGISTRADO */
+
+.proceso-process-tabs-card
+.proceso-candidate-badge {
+    background: #f2f4f7;
+    color: #475467;
+}
+
+
+/* =========================================================
+   TERNA
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-terna-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 20px 16px 16px;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .proceso-process-tabs-card .proceso-terna-card:hover {
+        border-color: #d9d0ff;
+        box-shadow: 0 3px 10px rgba(112, 72, 237, 0.06);
+    }
+
+
+/* =========================================================
+   ACCIONES DE TERNA
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-terna-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+}
+
+
+/* BOTÓN VER */
+
+.proceso-process-tabs-card .proceso-terna-view {
+    width: 100%;
+}
+
+
+/* BOTONES TERNA */
+
+.proceso-process-tabs-card
+.proceso-terna-actions
+.proceso-primary-btn,
+.proceso-process-tabs-card
+.proceso-terna-actions
+.proceso-secondary-btn {
+    width: 100%;
+}
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.proceso-process-tabs-card .proceso-empty-state {
+    min-height: 220px;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.proceso-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(2px);
+}
+
+
+    .proceso-modal-overlay.active {
+        display: flex;
+    }
+
+
+/* =========================================================
+   CONTENEDOR DEL MODAL
+   ========================================================= */
+
+.proceso-modal {
+    width: min(520px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+    animation: procesoModalEntrada 0.16s ease-out;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+
+@keyframes procesoModalEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   HEADER DEL MODAL
+   ========================================================= */
+
+.proceso-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+
+.proceso-modal-kicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #7048ed;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+
+.proceso-modal-header h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+
+.proceso-modal-header p {
+    margin: 5px 0 0;
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CERRAR MODAL
+   ========================================================= */
+
+.proceso-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #667085;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+
+    .proceso-modal-close:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+
+    .proceso-modal-close svg {
+        width: 15px;
+        height: 15px;
+    }
+
+
+/* =========================================================
+   CANDIDATO DEL MODAL
+   ========================================================= */
+
+.proceso-modal-candidate {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 20px 24px;
+    padding: 12px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+
+.proceso-modal-candidate-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #eee9ff;
+    color: #7048ed;
+}
+
+
+    .proceso-modal-candidate-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+.proceso-modal-candidate div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+.proceso-modal-candidate span {
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+
+.proceso-modal-candidate strong {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CAMPOS DEL MODAL
+   ========================================================= */
+
+.proceso-modal-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 24px;
+}
+
+
+.proceso-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+
+.proceso-modal-field-full {
+    grid-column: 1 / -1;
+}
+
+
+.proceso-modal-field label {
+    color: #344054;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.proceso-modal-field input,
+.proceso-modal-field select,
+.proceso-modal-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344054;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+
+.proceso-modal-field input,
+.proceso-modal-field select {
+    height: 38px;
+    padding: 0 10px;
+}
+
+
+.proceso-modal-field textarea {
+    min-height: 82px;
+    padding: 9px 10px;
+    resize: vertical;
+}
+
+
+    .proceso-modal-field input:focus,
+    .proceso-modal-field select:focus,
+    .proceso-modal-field textarea:focus {
+        border-color: #9b82ed;
+        box-shadow: 0 0 0 3px rgba(112, 72, 237, 0.08);
+    }
+
+
+    .proceso-modal-field input::placeholder,
+    .proceso-modal-field textarea::placeholder {
+        color: #b0b7c3;
+    }
+
+
+/* =========================================================
+   FOOTER MODAL
+   ========================================================= */
+
+.proceso-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 15px 24px;
+    border-top: 1px solid #f0f1f3;
+}
+
+
+    .proceso-modal-footer
+    .proceso-secondary-btn,
+    .proceso-modal-footer
+    .proceso-primary-btn {
+        min-height: 36px;
+    }
+
+
+/* =========================================================
+   BOTÓN DESHABILITADO
+   ========================================================= */
+
+.proceso-process-tabs-card button:disabled,
+.proceso-modal button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SCROLL DEL MODAL
+   ========================================================= */
+
+.proceso-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.proceso-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.proceso-modal::-webkit-scrollbar-thumb {
+    background: #d8dbe0;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .proceso-process-tabs-card
+    .proceso-candidate-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .proceso-process-tabs-card
+    .proceso-candidate-date {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .proceso-process-tabs-card
+    .proceso-candidate-status {
+        display: flex;
+    }
+
+    .proceso-process-tabs-card
+    .proceso-candidate-actions {
+        justify-content: flex-end;
+    }
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .proceso-process-tabs-card
+    .proceso-candidate-row {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 14px 16px;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-candidate-status {
+        padding-left: 47px;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-candidate-date {
+        display: flex;
+        padding-left: 47px;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-candidate-actions {
+        justify-content: flex-start;
+        padding-left: 47px;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-terna-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .proceso-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+
+    .proceso-modal {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: 14px 14px 0 0;
+    }
+}
+
+
+/* =========================================================
+   MÓVIL PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .proceso-process-tabs-card
+    .proceso-tabs {
+        overflow-x: auto;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-tab {
+        flex: 0 0 auto;
+        min-width: 105px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+
+    .proceso-process-tabs-card
+    .proceso-tab-count {
+        display: none;
+    }
+
+
+    .proceso-modal-header {
+        padding: 16px;
+    }
+
+
+    .proceso-modal-fields {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+    }
+
+
+    .proceso-modal-field-full {
+        grid-column: auto;
+    }
+
+
+    .proceso-modal-candidate {
+        margin: 16px;
+    }
+
+
+    .proceso-modal-footer {
+        flex-direction: column-reverse;
+        padding: 14px 16px;
+    }
+
+
+        .proceso-modal-footer
+        .proceso-primary-btn,
+        .proceso-modal-footer
+        .proceso-secondary-btn {
+            width: 100%;
+        }
+}
+
+/* =========================================================
+   CORRECCIÓN RESUMEN - GESTIONAR PROCESO
+   ========================================================= */
+
+.proceso-gestion-page .proceso-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.proceso-gestion-page .proceso-summary-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 72px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.proceso-gestion-page .proceso-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #f1edff;
+    color: #7048ed;
+}
+
+    .proceso-gestion-page .proceso-summary-icon svg {
+        width: 19px;
+        height: 19px;
+        stroke-width: 1.8;
+    }
+
+.proceso-gestion-page .proceso-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+    .proceso-gestion-page .proceso-summary-content span {
+        color: #98a2b3;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .proceso-gestion-page .proceso-summary-content strong {
+        color: #1f2937;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+
+/* =========================================================
+   RESPONSIVE DEL RESUMEN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .proceso-gestion-page .proceso-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    .proceso-gestion-page .proceso-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   FILTROS DEL REPORTE
+   ========================================================= */
+
+.proceso-filtros-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.proceso-filtros-header {
+    margin-bottom: 18px;
+}
+
+    .proceso-filtros-header h2 {
+        margin: 0;
+        color: #344054;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .proceso-filtros-header p {
+        margin: 4px 0 0;
+        color: #98a2b3;
+        font-size: 12px;
+    }
+
+
+.proceso-filtros-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+
+.proceso-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .proceso-filtro label {
+        color: #667085;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+
+    .proceso-filtro .form-control,
+    .proceso-filtro .form-select {
+        height: 38px;
+        border-color: #dfe3ea;
+        border-radius: 7px;
+        font-size: 13px;
+    }
+
+
+.proceso-filtros-acciones {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+}
+
+
+.proceso-filtro-btn,
+.proceso-filtro-limpiar {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+.proceso-filtro-btn {
+    border: none;
+    background: #7048ed;
+    color: #ffffff;
+}
+
+
+    .proceso-filtro-btn:hover {
+        background: #5f3bd4;
+        color: #ffffff;
+    }
+
+
+.proceso-filtro-limpiar {
+    border: 1px solid #dfe3ea;
+    background: #ffffff;
+    color: #667085;
+}
+
+
+    .proceso-filtro-limpiar:hover {
+        background: #f8f9fa;
+        color: #344054;
+    }
+
+
+/* =========================================================
+   PAGINACIÓN
+   ========================================================= */
+
+.proceso-paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 12px 4px;
+}
+
+
+.proceso-paginacion-info {
+    color: #667085;
+    font-size: 12px;
+}
+
+
+.proceso-paginacion-controles {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+.proceso-pagina-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #667085;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+    .proceso-pagina-btn:hover {
+        background: #f7f5ff;
+        color: #7048ed;
+        border-color: #cfc6ff;
+    }
+
+
+    .proceso-pagina-btn.pagina-activa {
+        background: #7048ed;
+        border-color: #7048ed;
+        color: #ffffff;
+    }
+
+
+    .proceso-pagina-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .proceso-filtros-form {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .proceso-filtros-form {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-paginacion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

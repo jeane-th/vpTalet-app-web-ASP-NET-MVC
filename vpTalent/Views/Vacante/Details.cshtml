@@ -1,0 +1,681 @@
+﻿@model vpTalent.Models.Vacante
+
+@{
+    ViewData["Title"] = "Detalle de Vacante";
+}
+<link rel="stylesheet"
+      href="~/css/vacante.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+    <div class="form-header">
+        <div>
+            <h1>Detalle de Vacante</h1>
+            <p>
+                Consulta la información registrada de la vacante.
+            </p>
+        </div>
+    </div>
+
+    <!-- =========================================
+         CARD PRINCIPAL
+         ========================================= -->
+
+    <div class="elemento-detail-card">
+        <!-- ENCABEZADO DEL VACANTE -->
+        <div class="elemento-detail-header">
+
+            <div class="elemento-detail-icon">
+                <i data-lucide="contact"></i>
+            </div>
+
+            <div class="elemento-detail-title">
+                <h2>
+                    @Model.Cargo
+                </h2>
+            </div>
+            @{
+                var estadoVacante =
+                    Enum.Parse<vpTalent.Enums.EstadoVacante>(
+                        Model.Estado);
+            }
+
+            @switch (estadoVacante)
+            {
+                case vpTalent.Enums.EstadoVacante.ABIERTA:
+                    <span class="elemento-status status-activa">
+                        Abierta
+                    </span>
+                    break;
+
+                case vpTalent.Enums.EstadoVacante.EN_PROCESO:
+                    <span class="elemento-status status-proceso">
+                        En proceso
+                    </span>
+                    break;
+
+                case vpTalent.Enums.EstadoVacante.CERRADA:
+                    <span class="elemento-status status-cerrada">
+                        Cerrada
+                    </span>
+                    break;
+
+                case vpTalent.Enums.EstadoVacante.CANCELADA:
+                    <span class="elemento-status status-cancelada">
+                        Cancelada
+                    </span>
+                    break;
+            }
+
+        </div>
+
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+                <i data-lucide="contact"></i>
+                <span>
+                    Información de la vacante
+                </span>
+            </div>
+
+            <div class="elemento-detail-grid">
+                <!-- RAZÓN SOCIAL -->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Empresa
+                    </span>
+                    <span class="detail-value">
+                        @Model.IdClienteNavigation?.RazonSocial
+                    </span>
+                </div>
+
+                <!-- RUC -->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        RUC
+                    </span>
+                    <span class="detail-value">
+                        @Model.IdClienteNavigation?.Ruc
+                    </span>
+                </div>
+                <!-- CÓDIGO -->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Código
+                    </span>
+                    <span class="detail-value elemento-detail-codigo">
+                        @Model.Codigo
+                    </span>
+                </div>
+                <!-- Proceso asociado-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Proceso asociado
+                    </span>
+
+                    @if (Model.Proceso == null)
+                    {
+
+                        <span class="detail-value">
+                            Sin proceso
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="detail-value elemento-detail-codigo">
+                            @Model.Proceso.Codigo
+                        </span>
+
+                    }
+                </div>
+                <!-- CARGO -->
+                <div class="elemento-detail-item elemento-detail-item-full">
+                    <span class="detail-label">
+                        Cargo
+                    </span>
+                    <span class="detail-value">
+                        @Model.Cargo
+                    </span>
+                </div>
+
+                <!-- DESCRIPCION -->
+                <div class="elemento-detail-item elemento-detail-item-full">
+                    <span class="detail-label">
+                        Descripcion
+                    </span>
+                    <span class="detail-value">
+                        @Model.Descripcion
+                    </span>
+                </div>
+
+                <!-- Perfil -->
+                <div class="elemento-detail-item elemento-detail-item-full">
+                    <span class="detail-label">
+                        Perfil
+                    </span>
+                    <span class="detail-value">
+                        @Model.Perfil
+                    </span>
+                </div>
+
+                <!-- Cantidad de Vacantes -->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Cantidad de Vacantes
+                    </span>
+                    <span class="detail-value">
+                        @Model.CantidadCubiertas
+                        /
+                        @Model.CantidadVacantes
+                    </span>
+                </div>
+
+                <!-- Modalidad-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Modalidad
+                    </span>
+                    <span class="detail-value">
+                        @Model.Modalidad
+                    </span>
+                </div>
+                <!-- Ubicacion-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Ubicacion
+                    </span>
+                    <span class="detail-value">
+                        @Model.Ubicacion
+                    </span>
+                </div>
+                <!-- Salario-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Salario
+                    </span>
+                    <span class="detail-value">
+                        S/ @Model.SalarioMinimo
+                        -
+                        S/ @Model.SalarioMaximo
+                    </span>
+                </div>
+                <!-- FechaSolicitud-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Fecha Solicitud
+                    </span>
+                    <span class="detail-value">
+                        @Model.FechaSolicitud
+                    </span>
+                </div>
+
+                <!-- FechaLimite-->
+                <div class="elemento-detail-item">
+                    <span class="detail-label">
+                        Fecha Limite
+                    </span>
+                    <span class="detail-value">
+                        @Model.FechaLimite
+                    </span>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <!-- ACCIONES -->
+
+        <div class="elemento-detail-actions">
+
+            <div class="btns-actions">
+
+                @if (Model.Proceso == null)
+                {
+                    @if (Model.Estado == "ABIERTA" ||
+                        Model.Estado == "EN_PROCESO")
+                    {
+                        <!-- CREAR PROCESO -->
+
+                        <button type="button"
+                                class="btn-crear-proceso"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalCrearProceso">
+
+                            <i data-lucide="plus"></i>
+
+                            <span>Crear Proceso</span>
+
+                        </button>
+                    }
+         
+                }
+                else
+                {
+                    <!-- VER PROCESO -->
+
+                    <a asp-controller="Proceso"
+                       asp-action="Gestionar"
+                       asp-route-id="@Model.Proceso.IdProceso"
+                       class="btn-ver-proceso">
+
+                        <i data-lucide="eye"></i>
+
+                        <span>Ver Proceso</span>
+
+                    </a>
+                }
+
+
+                <!-- EDITAR VACANTE -->
+<!--
+                <a asp-action="Edit"
+                   asp-route-id="@Model.IdVacante"
+                   class="btn-editar">
+
+                    <i data-lucide="pencil"></i>
+
+                    <span>Editar Vacante</span>
+
+                </a>
+-->
+                @if (Model.Estado == "ABIERTA" || 
+                Model.Estado == "EN_PROCESO")
+                {
+                    <!-- EDITAR -->
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdVacante"
+                       class="btn-editar">
+                        <i data-lucide="pencil"></i>
+                        <span>Editar Vacante</span>
+                    </a>
+
+                    <!-- CANCELAR -->
+                    <form asp-controller="Vacante"
+                          asp-action="Cancelar"
+                          asp-route-id="@Model.IdVacante"
+                          method="post"
+                          class="form-confirmacion"
+                          data-accion="cancelar"
+                          data-vacante="@Model.Codigo - @Model.Cargo">
+                        <button type="submit"
+                                class="btn-desactivar">
+                            <i data-lucide="trash-2"></i>
+                            <span>Cancelar Vacante</span>
+                        </button>
+                    </form>
+
+             
+                }
+               
+                else
+                    @if (Model.Estado == "CANCELADA")
+                {
+                    <!-- ACTIVAR -->
+                    <!--
+                    <form asp-controller="Vacante"
+                          asp-action="Activar"
+                          asp-route-id="@Model.IdVacante"
+                          method="post"
+                          class="form-confirmacion"
+                          data-accion="activar"
+                          data-vacante="@Model.Cargo">
+                        <button type="submit"
+                                class="btn-activar">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span>Activar Vacante</span>
+                        </button>
+                    </form>
+                    -->
+                    
+                }
+                
+
+            </div>
+
+        </div>
+
+        </div>
+
+</div>
+
+                 <!--MODAL-->
+
+
+    @if (Model.Proceso == null)
+    {
+        <!-- =========================================
+         MODAL CREAR PROCESO
+         ========================================= -->
+
+        <div class="modal fade"
+             id="modalCrearProceso"
+             tabindex="-1"
+             aria-labelledby="modalCrearProcesoLabel"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <div>
+
+                            <h5 class="modal-title"
+                                id="modalCrearProcesoLabel">
+
+                                Crear Proceso
+
+                            </h5>
+
+                            <p class="modal-subtitle">
+                                Configure los datos del proceso de selección.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar">
+                        </button>
+
+                    </div>
+
+
+                    <form asp-controller="Proceso"
+                          asp-action="CrearDesdeVacante"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="modal-body">
+
+                            <!-- VACANTE -->
+
+                            <div class="proceso-modal-info">
+
+                                <span>
+                                    Vacante
+                                </span>
+
+                                <strong>
+                                    @Model.Codigo - @Model.Cargo
+                                </strong>
+
+                            </div>
+
+
+                            <!-- RESPONSABLE -->
+
+                            <div class="mb-3">
+
+                                <label for="IdVacante"
+                                       class="form-label">
+
+                                    Responsable
+
+                                </label>
+
+                                <select id="IdVacante"
+                                        name="IdVacante"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione un responsable
+                                    </option>
+
+                                @foreach (var Usuario in ViewBag.UsuariosActivos)
+                                {
+                                    <option value="@Usuario.IdUsuario">
+                                        @Usuario.Nombre @Usuario.Apellido
+                                    </option>
+                                }
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FECHA LIMITE -->
+
+                            <div class="mb-3">
+
+                                <label for="fechaLimite"
+                                       class="form-label">
+
+                                    Fecha límite del proceso
+
+                                </label>
+
+                                <input type="date"
+                                       id="fechaLimite"
+                                       name="fechaLimite"
+                                       class="form-control"
+                                       required />
+
+                            </div>
+
+
+                            <!-- CANTIDAD TERNA -->
+
+                            <div class="mb-3">
+
+                                <label for="cantidadCandidatosTerna"
+                                       class="form-label">
+
+                                    Cantidad de candidatos para la terna
+
+                                </label>
+
+                                <input type="number"
+                                       id="cantidadCandidatosTerna"
+                                       name="cantidadCandidatosTerna"
+                                       class="form-control"
+                                       min="1"
+                                       value="3"
+                                       required />
+
+                                <small class="form-text text-muted">
+
+                                    Indique cuántos candidatos formarán
+                                    la terna.
+
+                                </small>
+
+                            </div>
+
+
+                            <!-- ID VACANTE -->
+
+                            <input type="hidden"
+                                   name="idVacante"
+                                   value="@Model.IdVacante" />
+
+                        </div>
+
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn-modal-secondary"
+                                    data-bs-dismiss="modal">
+
+                                Cancelar
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn-modal-primary">
+
+                                <i data-lucide="plus"></i>
+
+                                Crear Proceso
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+   
+
+
+<!-- =========================================
+     MODAL DE CONFIRMACIÓN
+     ========================================= -->
+
+<div id="confirmModal"
+     class="confirm-modal">
+
+    <div class="confirm-modal-overlay"></div>
+
+
+    <div class="confirm-modal-content">
+
+        <div class="confirm-modal-icon">
+
+            <i data-lucide="triangle-alert"></i>
+
+        </div>
+
+
+        <h2 id="confirmTitle">
+            Confirmar acción
+        </h2>
+
+
+        <p id="confirmMessage">
+            ¿Está seguro de que desea realizar esta acción?
+        </p>
+
+
+        <div class="confirm-modal-actions">
+
+            <button type="button"
+                    id="btnCancelar"
+                    class="confirm-btn confirm-btn-cancelar">
+
+                Cancelar
+
+            </button>
+
+
+            <button type="button"
+                    id="btnConfirmar"
+                    class="confirm-btn confirm-btn-confirmar">
+
+                Confirmar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            lucide.createIcons();
+
+            const modal = document.getElementById("confirmModal");
+            const btnCancelar = document.getElementById("btnCancelar");
+            const btnConfirmar = document.getElementById("btnConfirmar");
+
+            const confirmTitle = document.getElementById("confirmTitle");
+            const confirmMessage = document.getElementById("confirmMessage");
+
+            let formularioPendiente = null;
+
+
+            // ABRIR MODAL
+
+            document.querySelectorAll(".form-confirmacion").forEach(form => {
+
+                form.addEventListener("submit", function(event) {
+
+                    event.preventDefault();
+                    formularioPendiente = form;
+
+                    const accion = form.dataset.accion;
+                    const vacante = form.dataset.vacante;
+
+                    if (accion === "cancelar") {
+                        confirmTitle.textContent = "Cancelar vacante";
+                        confirmMessage.textContent =
+                            `¿Está seguro de que desea cancelar al vacante "${vacante}"?`;
+                        btnConfirmar.textContent = "Cancelar";
+
+                    }
+                    else {
+                        confirmTitle.textContent = "Activar vacante";
+                        confirmMessage.textContent =
+                            `¿Está seguro de que desea activar nuevamente al vacante "${vacante}"?`;
+                        btnConfirmar.textContent = "Activar";
+                    }
+
+                    modal.classList.add("active");
+
+                });
+
+            });
+
+
+            // CANCELAR
+            btnCancelar.addEventListener("click", function() {
+                cerrarModal();
+            });
+
+            // CONFIRMAR
+            btnConfirmar.addEventListener("click", function() {
+                if (formularioPendiente) {
+                    formularioPendiente.submit();
+                }
+            });
+
+            // CERRAR MODAL
+            function cerrarModal() {
+                modal.classList.remove("active");
+                formularioPendiente = null;
+            }
+
+
+            // CERRAR AL HACER CLIC FUERA
+            document.querySelector(".confirm-modal-overlay")
+                .addEventListener("click", function() {
+                    cerrarModal();
+                });
+
+            // ESCAPE
+            document.addEventListener("keydown", function(event) {
+                if (event.key === "Escape" &&
+                    modal.classList.contains("active")) {
+                    cerrarModal();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+}

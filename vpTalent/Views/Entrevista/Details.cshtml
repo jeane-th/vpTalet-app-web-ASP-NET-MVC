@@ -1,0 +1,346 @@
+﻿@model vpTalent.Dtos.EntrevistaDetalleDto
+
+@{
+    ViewData["Title"] = "Detalle de Entrevista";
+}
+
+<link rel="stylesheet"
+      href="~/css/entrevista.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="form-header">
+
+        <div>
+
+            <h1>
+                Detalle de Entrevista
+            </h1>
+
+            <p>
+                Consulta la información registrada de la entrevista.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CARD PRINCIPAL
+         ========================================= -->
+
+    <div class="elemento-detail-card">
+
+
+        <!-- =====================================
+             ENCABEZADO
+             ===================================== -->
+
+        <div class="elemento-detail-header">
+
+            <div class="elemento-detail-icon">
+
+                <i data-lucide="clipboard-check"></i>
+
+            </div>
+
+
+            <div class="elemento-detail-title">
+
+                <h2>
+                    @Model.NombrePostulante
+                </h2>
+
+            </div>
+
+
+           
+            @switch (Model.Estado)
+            {
+
+                case "PROGRAMADA":
+
+                    <span class="elemento-status status-programada">
+                        Programada
+                    </span>
+
+                    break;
+
+
+                case "REALIZADA":
+
+                    <span class="elemento-status status-realizada">
+                        Realizada
+                    </span>
+
+                    break;
+
+
+                case "CANCELADA":
+
+                    <span class="elemento-status status-cancelada">
+                        Cancelada
+                    </span>
+
+                    break;
+
+
+                default:
+
+                    <span class="elemento-status">
+                        @Model.Estado
+                    </span>
+
+                    break;
+
+            }
+        </div>
+
+
+        <!-- =====================================
+             INFORMACIÓN DE LA ENTREVISTA
+             ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="calendar-clock"></i>
+
+                <span>
+                    Información de la entrevista
+                </span>
+
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+
+                <!-- FECHA -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Fecha
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.FechaEntrevista.ToString("dd/MM/yyyy")
+                    </span>
+
+                </div>
+
+
+                <!-- HORA -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Hora
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.HoraEntrevista.ToString("hh:mm tt")
+
+                </div>
+
+
+                <!-- MODALIDAD -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Modalidad
+                    </span>
+
+                    <span class="detail-value">
+                        @Model.Modalidad
+                    </span>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             OBSERVACIÓN
+             ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="file-text"></i>
+
+                <span>
+                    Observación
+                </span>
+
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+                <div class="elemento-detail-item elemento-detail-item-full">
+
+                    <span class="detail-label">
+                        Observación de la entrevista
+                    </span>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Observacion))
+                    {
+                        <span class="detail-value detail-value-text">
+                            @Model.Observacion
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="detail-empty">
+                            No se registró una observación.
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             RESULTADO DE LA ENTREVISTA
+             ===================================== -->
+
+        <div class="elemento-detail-section">
+
+            <div class="elemento-detail-section-title">
+
+                <i data-lucide="clipboard-check"></i>
+
+                <span>
+                    Resultado de la entrevista
+                </span>
+
+            </div>
+
+
+            <div class="elemento-detail-grid">
+
+
+                <!-- ENTREVISTADOR -->
+
+                <div class="elemento-detail-item">
+
+                    <span class="detail-label">
+                        Entrevistador
+                    </span>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.UsuarioRealiza))
+                    {
+                        <span class="detail-value">
+                            @Model.UsuarioRealiza
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="detail-empty">
+                            Pendiente
+                        </span>
+                    }
+
+                </div>
+
+
+                <!-- COMENTARIO -->
+
+                <div class="elemento-detail-item elemento-detail-item-full">
+
+                    <span class="detail-label">
+                        Comentarios
+                    </span>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ComentarioResultado))
+                    {
+                        <span class="detail-value detail-value-text">
+                            @Model.ComentarioResultado
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="detail-empty">
+                            Pendiente
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ACCIONES
+             ===================================== -->
+
+        <div class="elemento-detail-actions">
+
+            <div class="btns-actions">
+                    @if (Model.Estado == "REALIZADA")
+                    {
+                        <a asp-controller="Entrevista"
+                           asp-action="Realizar"
+                           asp-route-id="@Model.IdEntrevista"
+                           asp-route-editar="true"
+                           class="btn-editar">
+
+                            <i data-lucide="pencil"></i>
+
+                            <span>
+                                Editar realización
+                            </span>
+
+                        </a>
+                    }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                if (typeof lucide !== "undefined") {
+
+                    lucide.createIcons();
+
+                }
+
+            }
+        );
+
+    </script>
+
+}

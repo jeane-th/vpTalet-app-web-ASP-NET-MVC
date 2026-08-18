@@ -1,0 +1,1329 @@
+﻿@model vpTalent.ViewModel.ReporteEntrevistaViewModel
+@{
+    ViewData["Title"] = "Entrevistas";
+}
+
+<link rel="stylesheet"
+      href="~/css/entrevista.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/editar_entrevista.css"
+      asp-append-version="true" />
+
+
+<div class="elemento-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+
+            <h1>Entrevistas</h1>
+
+            <p>
+                Consulta y gestiona las entrevistas de los procesos de selección.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="entrevista-filtros-card">
+
+        <form asp-action="Index"
+              method="get"
+              class="entrevista-filtros-form">
+
+            <!-- ================================
+             BUSCADOR GENERAL
+             ================================ -->
+
+                        <div class="entrevista-filtro entrevista-filtro-buscar">
+
+                            <label>Buscar</label>
+
+                            <input type="text"
+                                   name="buscar"
+                                   value="@Model.Buscar"
+                                   class="form-control"
+                                   placeholder="Buscar en todas las columnas..."
+                                   autocomplete="off" />
+
+                        </div>
+
+            <!-- ================================
+             RESPONSABLE
+             ================================ -->
+
+            <div class="entrevista-filtro">
+
+                <label>Responsable</label>
+
+                <select name="idUsuario"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    @foreach (var responsable in Model.Responsables)
+                    {
+                        <option value="@responsable.IdUsuario"
+                                selected="@(Model.IdUsuario == responsable.IdUsuario)">
+                            @responsable.Nombre @responsable.Apellido
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <!-- ================================
+             ESTADO
+             ================================ -->
+
+            <div class="entrevista-filtro">
+
+                <label>Estado</label>
+
+                <select name="estado"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="PROGRAMADA"
+                            selected="@(Model.Estado == "PROGRAMADA")">
+                        Programada
+                    </option>
+
+                    <option value="REALIZADA"
+                            selected="@(Model.Estado == "REALIZADA")">
+                        Realizada
+                    </option>
+
+                    <option value="CANCELADA"
+                            selected="@(Model.Estado == "CANCELADA")">
+                        Cancelada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ================================
+             PROCESO
+             ================================ -->
+
+            <div class="entrevista-filtro">
+
+                <label>Proceso</label>
+
+                <select name="idProceso"
+                        class="form-select">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    @foreach (var proceso in Model.Procesos)
+                    {
+                        <option value="@proceso.IdProceso"
+                                selected="@(Model.IdProceso == proceso.IdProceso)">
+                            @proceso.Codigo - @proceso.IdVacanteNavigation.Cargo
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            
+            <!-- ================================
+             DESDE
+             ================================ -->
+
+            <div class="entrevista-filtro">
+
+                <label>Desde</label>
+
+                <input type="date"
+                       name="fechaDesde"
+                       value="@(Model.FechaDesde?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- ================================
+             HASTA
+             ================================ -->
+
+            <div class="entrevista-filtro">
+
+                <label>Hasta</label>
+
+                <input type="date"
+                       name="fechaHasta"
+                       value="@(Model.FechaHasta?.ToString("yyyy-MM-dd"))"
+                       class="form-control" />
+
+            </div>
+
+            <!-- ================================
+             ACCIONES
+             ================================ -->
+
+            <div class="entrevista-filtros-acciones">
+
+                <button type="submit"
+                        class="entrevista-filtro-btn">
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="entrevista-filtro-limpiar">
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                    Limpiar
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+    <!-- =========================================
+         TABLA
+         ========================================= -->
+
+    <div class="elemento-table-card">
+
+        @if (Model.Entrevistas == null || !Model.Entrevistas.Any())
+        {
+            <!-- =====================================
+                 ESTADO VACÍO
+                 ===================================== -->
+            <div class="elemento-empty">
+
+                <div class="elemento-empty-icon">
+
+                    <i data-lucide="calendar-check"></i>
+
+                </div>
+
+                <h3>
+                    No hay entrevistas registradas
+                </h3>
+
+                <p>
+                    Todavía no se han registrado entrevistas.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="table-container">
+
+                <table class="elemento-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>
+                                FECHA
+                            </th>
+
+                            <th>
+                                HORA
+                            </th>
+
+                            <th>
+                                RESPONSABLE
+                            </th>
+
+                            <th>
+                                PROCESO
+                            </th>
+
+                            <th>
+                                POSTULANTE
+                            </th>
+
+
+                            <th>
+                                MODALIDAD
+                            </th>
+
+                            <th>
+                                ESTADO
+                            </th>
+
+                            <th class="acciones-header">
+                                ACCIONES
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (Model != null && Model.Entrevistas.Any())
+                        {
+
+                            @foreach (var entrevista in Model.Entrevistas)
+                            {
+
+                                <tr>
+                                    <!-- =================================
+                                     FECHA
+                                     ================================= -->
+
+                                    <td>
+
+                                        <span class="elemento-fecha">
+                                            @entrevista.FechaEntrevista.ToString("dd/MM/yyyy")
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- =================================
+                                     HORA
+                                     ================================= -->
+
+                                    <td>
+                                        <span class="elemento-hora">
+                                            @(entrevista.HoraEntrevista.ToString("hh:mm tt"))
+                                        </span>
+
+                                    </td>
+
+                                    <!-- =================================
+                                     RESPONSABLE
+                                     ================================= -->
+                                    <td>
+
+                                        @if (entrevista.IdParticipacionNavigation?
+                                            .IdProcesoNavigation?
+                                            .IdUsuarioNavigation != null)
+                                        {
+                                            <span class="elemento-responsable">
+                                                @(entrevista.IdParticipacionNavigation
+                                                    .IdProcesoNavigation.IdUsuarioNavigation.Nombre)
+                                                @(entrevista.IdParticipacionNavigation
+                                        .IdProcesoNavigation.IdUsuarioNavigation.Apellido)
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="elemento-sin-dato">
+                                                Sin responsable
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- =================================
+                                     PROCESO
+                                     ================================= -->
+
+                                    <td>
+
+                                        @if (entrevista.IdParticipacionNavigation?
+                                            .IdProcesoNavigation != null)
+                                        {
+                                            <span class="elemento-proceso">
+                                                @(entrevista.IdParticipacionNavigation?
+                                                .IdProcesoNavigation?
+                                                .IdVacanteNavigation?
+                                                .Cargo)
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+                                            <span class="elemento-sin-dato">
+                                                Sin proceso
+                                            </span>
+                                        }
+                                    </td>
+
+
+                                    <!-- =================================
+                                     POSTULANTE
+                                     ================================= -->
+
+                                    <td>
+
+                                        @if (entrevista.IdParticipacionNavigation?
+                                            .IdPostulanteNavigation != null)
+                                        {
+
+                                            <div class="elemento-postulante">
+
+                                                <span class="elemento-postulante-nombre">
+                                                    @(entrevista.IdParticipacionNavigation?.IdPostulanteNavigation?.Nombre)
+                                                    @(entrevista.IdParticipacionNavigation?.IdPostulanteNavigation?.Apellido)
+                                                </span>
+
+
+                                            </div>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="elemento-sin-dato">
+                                                Participación #@entrevista.IdParticipacion
+                                            </span>
+
+                                        }
+
+                                    </td>
+
+
+
+
+                                    <!-- =================================
+                                     MODALIDAD
+                                     ================================= -->
+
+                                    <td>
+
+                                        <span class="elemento-modalidad">
+
+                                            @entrevista.Modalidad
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- =================================
+                                     ESTADO
+                                     ================================= -->
+
+                                    <td>
+
+                                        @switch (entrevista.Estado)
+                                        {
+
+                                            case "PROGRAMADA":
+
+                                                <span class="elemento-status status-programada">
+                                                    Programada
+                                                </span>
+
+                                                break;
+
+
+                                            case "REALIZADA":
+
+                                                <span class="elemento-status status-realizada">
+                                                    Realizada
+                                                </span>
+
+                                                break;
+
+
+                                            case "CANCELADA":
+
+                                                <span class="elemento-status status-cancelada">
+                                                    Cancelada
+                                                </span>
+
+                                                break;
+
+
+                                            default:
+
+                                                <span class="elemento-status">
+                                                    @entrevista.Estado
+                                                </span>
+
+                                                break;
+
+                                        }
+
+                                    </td>
+
+
+                                    <!-- =================================
+                                     ACCIONES
+                                     ================================= -->
+
+                                    <td>
+
+                                        <div class="elemento-acciones">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@entrevista.IdEntrevista"
+                                               class="proceso-secondary-btn"
+                                               title="Ver detalle">
+
+                                                <i data-lucide="eye"></i>
+                                            </a>
+
+
+                                            @if (entrevista.Estado == "PROGRAMADA")
+                                            {
+                                                <button type="button"
+                                                        class="elemento-action-btn btn-editar-entrevista-index"
+                                                        title="Editar"
+                                                        data-id-entrevista="@entrevista.IdEntrevista"
+                                                        data-id-participacion="@entrevista.IdParticipacion"
+                                                        data-nombre-candidato="@(
+                                                        entrevista.IdParticipacionNavigation?.IdPostulanteNavigation != null
+                                                            ? entrevista.IdParticipacionNavigation.IdPostulanteNavigation.Nombre + " " +
+                                                              entrevista.IdParticipacionNavigation.IdPostulanteNavigation.Apellido
+                                                            : "Sin candidato"
+                                                                                                        )"
+                                                        data-fecha="@entrevista.FechaEntrevista.ToString("yyyy-MM-dd")"
+                                                        data-hora="@entrevista.HoraEntrevista.ToString("HH:mm")"
+                                                        data-modalidad="@entrevista.Modalidad"
+                                                        data-observacion="@entrevista.Observacion">
+
+                                                    <i data-lucide="square-pen"></i>
+
+                                                </button>
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =====================================
+     CONTADOR Y PAGINACIÓN
+     ===================================== -->
+
+@if (Model.TotalRegistros > 0)
+{
+    <div class="entrevista-paginacion">
+
+        <div class="entrevista-paginacion-info">
+
+            Mostrando
+
+            <strong>
+                @(((Model.PaginaActual - 1)
+                    * Model.TamanoPagina) + 1)
+            </strong>
+
+            -
+
+            <strong>
+                @Math.Min(
+                    Model.PaginaActual * Model.TamanoPagina,
+                    Model.TotalRegistros)
+            </strong>
+
+            de
+
+            <strong>
+                @Model.TotalRegistros
+            </strong>
+
+            entrevistas
+
+        </div>
+
+
+        <div class="entrevista-paginacion-controles">
+
+            <!-- ANTERIOR -->
+            @if (Model.PaginaActual > 1)
+            {
+                <a class="entrevista-pagina-btn"
+                   href="@Url.Action("Index", new
+                   {
+                       buscar = Model.Buscar,
+                       idUsuario = Model.IdUsuario,
+                       estado = Model.Estado,
+                       idProceso = Model.IdProceso,
+                       fechaDesde = Model.FechaDesde,
+                       fechaHasta = Model.FechaHasta,
+                       page = Model.PaginaActual - 1
+                   })">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+            }
+
+
+            <!-- NÚMEROS -->
+            @for (
+                int pagina = 1;
+                pagina <= Model.TotalPaginas;
+                pagina++)
+            {
+                <a class="entrevista-pagina-btn
+                    @(pagina == Model.PaginaActual
+                        ? "pagina-activa"
+                        : "")"
+                   href="@Url.Action("Index", new
+                   {
+                       buscar = Model.Buscar,
+                       idUsuario = Model.IdUsuario,
+                       estado = Model.Estado,
+                       idProceso = Model.IdProceso,
+                       fechaDesde = Model.FechaDesde,
+                       fechaHasta = Model.FechaHasta,
+                       page = pagina
+                   })">
+
+                    @pagina
+
+                </a>
+            }
+
+
+            <!-- SIGUIENTE -->
+            @if (Model.PaginaActual < Model.TotalPaginas)
+            {
+                <a class="entrevista-pagina-btn"
+                   href="@Url.Action("Index", new
+                   {
+                       buscar = Model.Buscar,
+                       idUsuario = Model.IdUsuario,
+                       estado = Model.Estado,
+                       idProceso = Model.IdProceso,
+                       fechaDesde = Model.FechaDesde,
+                       fechaHasta = Model.FechaHasta,
+                       page = Model.PaginaActual + 1
+                   })">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+}
+       
+        }
+
+
+    </div>
+
+</div>
+<!-- =====================================================
+     MODAL - EDITAR ENTREVISTA
+     ===================================================== -->
+
+<div id="modalEditarEntrevista"
+     class="proceso-modal-overlay"
+     aria-hidden="true">
+
+    <div class="proceso-modal">
+
+        <!-- HEADER -->
+
+        <div class="proceso-modal-header">
+
+            <div>
+
+                <span class="proceso-modal-kicker">
+                    ENTREVISTA
+                </span>
+
+                <h2>
+                    Reprogramar entrevista
+                </h2>
+
+                <p>
+                    Modifica la fecha, hora o modalidad de la entrevista.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="proceso-modal-close"
+                    id="btnCerrarModalEditarEntrevista"
+                    aria-label="Cerrar">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- FORMULARIO -->
+
+        <form id="formEditarEntrevista">
+
+            <input type="hidden"
+                   id="editIdEntrevista"
+                   name="idEntrevista" />
+
+            <input type="hidden"
+                   id="editIdParticipacion"
+                   name="idParticipacion" />
+
+
+            <!-- CANDIDATO -->
+
+            <div class="proceso-modal-candidate">
+
+                <div class="proceso-modal-candidate-icon">
+
+                    <i data-lucide="user"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Candidato
+                    </span>
+
+                    <strong id="editNombreCandidato">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAMPOS -->
+
+            <div class="proceso-modal-fields">
+
+                <!-- FECHA -->
+
+                <div class="proceso-modal-field">
+
+                    <label for="editFechaEntrevista">
+                        Fecha
+                    </label>
+
+                    <input type="date"
+                           id="editFechaEntrevista"
+                           name="fechaEntrevista"
+                           required />
+
+                </div>
+
+
+                <!-- HORA -->
+
+                <div class="proceso-modal-field">
+
+                    <label>
+                        Hora
+                    </label>
+
+                    <div class="hora-entrevista-group">
+
+                        <select id="editHoraEntrevista"
+                                name="horaSeleccionada"
+                                required>
+
+                            <option value="">
+                                Hora
+                            </option>
+
+                            @for (int hora = 1; hora <= 12; hora++)
+                            {
+                                <option value="@hora">
+                                    @hora
+                                </option>
+                            }
+
+                        </select>
+
+
+                        <select id="editPeriodoEntrevista"
+                                name="periodoEntrevista"
+                                required>
+
+                            <option value="">
+                                AM/PM
+                            </option>
+
+                            <option value="AM">
+                                AM
+                            </option>
+
+                            <option value="PM">
+                                PM
+                            </option>
+
+                        </select>
+
+
+                        <!-- VALOR QUE RECIBE C# -->
+
+                        <input type="hidden"
+                               id="editHoraEntrevistaReal"
+                               name="horaEntrevista" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- MODALIDAD -->
+
+                <div class="proceso-modal-field">
+
+                    <label for="editModalidadEntrevista">
+                        Modalidad
+                    </label>
+
+                    <select id="editModalidadEntrevista"
+                            name="modalidad"
+                            required>
+
+                        <option value="">
+                            Seleccionar modalidad
+                        </option>
+
+                        <option value="PRESENCIAL">
+                            Presencial
+                        </option>
+
+                        <option value="VIRTUAL">
+                            Virtual
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- OBSERVACIÓN -->
+
+                <div class="proceso-modal-field proceso-modal-field-full">
+
+                    <label for="editObservacionEntrevista">
+                        Observación
+                    </label>
+
+                    <textarea id="editObservacionEntrevista"
+                              name="observacion"
+                              rows="4"
+                              placeholder="Observaciones de la entrevista..."></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="proceso-modal-footer">
+
+                <button type="button"
+                        class="proceso-secondary-btn"
+                        id="btnCancelarModalEditarEntrevista">
+
+                    Cancelar
+
+                </button>
+
+
+                <button type="submit"
+                        class="proceso-primary-btn"
+                        id="btnGuardarEdicionEntrevista">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <span>
+                        Guardar cambios
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+
+
+            // =====================================================
+            // ELEMENTOS
+            // =====================================================
+
+            const modal =
+                document.getElementById(
+                    "modalEditarEntrevista"
+                );
+
+            const botonesEditar =
+                document.querySelectorAll(
+                    ".btn-editar-entrevista-index"
+                );
+
+            const btnCerrar =
+                document.getElementById(
+                    "btnCerrarModalEditarEntrevista"
+                );
+
+            const btnCancelar =
+                document.getElementById(
+                    "btnCancelarModalEditarEntrevista"
+                );
+
+            const form =
+                document.getElementById(
+                    "formEditarEntrevista"
+                );
+
+
+            const idEntrevista =
+                document.getElementById(
+                    "editIdEntrevista"
+                );
+
+            const idParticipacion =
+                document.getElementById(
+                    "editIdParticipacion"
+                );
+
+            const nombreCandidato =
+                document.getElementById(
+                    "editNombreCandidato"
+                );
+
+            const fecha =
+                document.getElementById(
+                    "editFechaEntrevista"
+                );
+
+            const hora =
+                document.getElementById(
+                    "editHoraEntrevista"
+                );
+
+            const periodo =
+                document.getElementById(
+                    "editPeriodoEntrevista"
+                );
+
+            const horaReal =
+                document.getElementById(
+                    "editHoraEntrevistaReal"
+                );
+
+            const modalidad =
+                document.getElementById(
+                    "editModalidadEntrevista"
+                );
+
+            const observacion =
+                document.getElementById(
+                    "editObservacionEntrevista"
+                );
+
+
+            // =====================================================
+            // ABRIR MODAL
+            // =====================================================
+
+            botonesEditar.forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    idEntrevista.value =
+                        this.dataset.idEntrevista;
+
+                    idParticipacion.value =
+                        this.dataset.idParticipacion;
+
+                    nombreCandidato.textContent =
+                        this.dataset.nombreCandidato || "Sin candidato";
+
+                    fecha.value =
+                        this.dataset.fecha || "";
+
+
+                    // =================================================
+                    // HORA
+                    // =================================================
+
+                    const horaCompleta =
+                        this.dataset.hora || "";
+
+                    if (horaCompleta) {
+
+                        const partes =
+                            horaCompleta
+                                .substring(0, 5)
+                                .split(":");
+
+                        let hora24 =
+                            parseInt(partes[0], 10);
+
+
+                        if (hora24 === 0) {
+
+                            hora.value = "12";
+                            periodo.value = "AM";
+
+                        }
+                        else if (hora24 === 12) {
+
+                            hora.value = "12";
+                            periodo.value = "PM";
+
+                        }
+                        else if (hora24 > 12) {
+
+                            hora.value =
+                                String(hora24 - 12);
+
+                            periodo.value = "PM";
+
+                        }
+                        else {
+
+                            hora.value =
+                                String(hora24);
+
+                            periodo.value = "AM";
+
+                        }
+
+
+                        horaReal.value =
+                            horaCompleta.substring(0, 5);
+
+                    }
+                    else {
+
+                        hora.value = "";
+                        periodo.value = "";
+                        horaReal.value = "";
+
+                    }
+
+
+                    // =================================================
+                    // RESTO DE DATOS
+                    // =================================================
+
+                    modalidad.value =
+                        this.dataset.modalidad || "";
+
+                    observacion.value =
+                        this.dataset.observacion || "";
+
+
+                    // =================================================
+                    // ABRIR
+                    // =================================================
+
+                    modal.classList.add("active");
+
+                    modal.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+                    document.body.classList.add(
+                        "proceso-modal-open"
+                    );
+
+
+                    if (typeof lucide !== "undefined") {
+                        lucide.createIcons();
+                    }
+
+                });
+
+            });
+
+
+            // =====================================================
+            // CONVERTIR HORA A 24 HORAS
+            // =====================================================
+
+            function actualizarHoraReal() {
+
+                if (!hora.value || !periodo.value) {
+
+                    horaReal.value = "";
+
+                    return;
+
+                }
+
+
+                let hora24 =
+                    parseInt(hora.value, 10);
+
+
+                if (periodo.value === "AM") {
+
+                    if (hora24 === 12) {
+                        hora24 = 0;
+                    }
+
+                }
+                else {
+
+                    if (hora24 !== 12) {
+                        hora24 += 12;
+                    }
+
+                }
+
+
+                horaReal.value =
+                    String(hora24).padStart(2, "0") +
+                    ":00";
+
+            }
+
+
+            hora.addEventListener(
+                "change",
+                actualizarHoraReal
+            );
+
+            periodo.addEventListener(
+                "change",
+                actualizarHoraReal
+            );
+
+
+            // =====================================================
+            // CERRAR MODAL
+            // =====================================================
+
+            function cerrarModal() {
+
+                modal.classList.remove("active");
+
+                modal.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                document.body.classList.remove(
+                    "proceso-modal-open"
+                );
+
+            }
+
+
+            btnCerrar.addEventListener(
+                "click",
+                cerrarModal
+            );
+
+            btnCancelar.addEventListener(
+                "click",
+                cerrarModal
+            );
+
+
+            modal.addEventListener(
+                "click",
+                function(event) {
+
+                    if (event.target === modal) {
+                        cerrarModal();
+                    }
+
+                }
+            );
+
+
+            document.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Escape" &&
+                        modal.classList.contains("active")
+                    ) {
+
+                        cerrarModal();
+
+                    }
+
+                }
+            );
+
+
+            // =====================================================
+            // GUARDAR CAMBIOS
+            // =====================================================
+
+            form.addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    if (!form.checkValidity()) {
+
+                        form.reportValidity();
+
+                        return;
+
+                    }
+
+
+                    actualizarHoraReal();
+
+
+                    if (!horaReal.value) {
+
+                        alert(
+                            "Seleccione la hora y AM/PM."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const boton =
+                        document.getElementById(
+                            "btnGuardarEdicionEntrevista"
+                        );
+
+
+                    const textoOriginal =
+                        boton.innerHTML;
+
+
+                    boton.disabled = true;
+
+                    boton.innerHTML = `
+                                <i data-lucide="loader-circle"></i>
+                                <span>Guardando...</span>
+                            `;
+
+
+                    if (typeof lucide !== "undefined") {
+                        lucide.createIcons();
+                    }
+
+
+                    try {
+
+                        const formData =
+                            new FormData(form);
+
+
+                        const response =
+                            await fetch(
+                                '@Url.Action("Edit", "Entrevista")',
+                                {
+                                    method: "POST",
+                                    body: formData
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (
+                            !response.ok ||
+                            !data.success
+                        ) {
+
+                            throw new Error(
+                                data.message ||
+                                "No se pudo actualizar la entrevista."
+                            );
+
+                        }
+
+
+                        cerrarModal();
+
+
+                        window.location.reload();
+
+                    }
+                    catch (error) {
+
+                        console.error(
+                            "Error al actualizar entrevista:",
+                            error
+                        );
+
+
+                        alert(
+                            error.message ||
+                            "No se pudo actualizar la entrevista."
+                        );
+
+
+                        boton.disabled = false;
+
+                        boton.innerHTML =
+                            textoOriginal;
+
+
+                        if (typeof lucide !== "undefined") {
+                            lucide.createIcons();
+                        }
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+}

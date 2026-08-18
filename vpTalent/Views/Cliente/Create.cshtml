@@ -1,0 +1,211 @@
+﻿@model vpTalent.Dtos.RegisterClienteDto
+
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<link rel="stylesheet"
+      href="~/css/cliente.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- ENCABEZADO -->
+
+    <div class="form-header">
+        <div>
+            <h1>Nuevo Cliente</h1>
+            <p>
+                Registra la información del nuevo cliente.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- FORMULARIO -->
+
+    <div class="elemento-form-card">
+
+        <form asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+
+            <!-- INFORMACIÓN DEL CLIENTE -->
+
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i data-lucide="building-2"></i>
+                    <span>Información del cliente</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- RAZÓN SOCIAL -->
+
+                    <div class="form-group form-group-full">
+
+                        <label asp-for="razonSocial">
+                            Razón Social
+                        </label>
+
+                        <input asp-for="razonSocial"
+                               class="form-control-vptalent"
+                               placeholder="Ingrese la razón social" />
+
+                        <span asp-validation-for="razonSocial"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- RUC -->
+
+                    <div class="form-group form-group-full">
+
+                        <label asp-for="ruc">
+                            RUC
+                        </label>
+
+                        <input asp-for="ruc"
+                               class="form-control-vptalent"
+                               placeholder="Ingrese el RUC" />
+
+                        <span asp-validation-for="ruc"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i data-lucide="building"></i>
+                    <span>
+                        Información de contacto
+                    </span>
+                </div>
+                <div class="form-grid">
+                    <!-- CONTACTO -->
+
+                    <div class="form-group">
+
+                        <label asp-for="contacto">
+                            Nombre
+                        </label>
+
+                        <input asp-for="contacto"
+                               class="form-control-vptalent"
+                               placeholder="Nombre del contacto" />
+
+                        <span asp-validation-for="contacto"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- CARGO -->
+
+                    <div class="form-group">
+
+                        <label asp-for="cargoContacto">
+                            Cargo
+                        </label>
+
+                        <input asp-for="cargoContacto"
+                               class="form-control-vptalent"
+                               placeholder="Cargo del contacto" />
+
+                        <span asp-validation-for="cargoContacto"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label asp-for="email">
+                            Email
+                        </label>
+
+                        <input asp-for="email"
+                               type="email"
+                               class="form-control-vptalent"
+                               placeholder="correo@empresa.com" />
+
+                        <span asp-validation-for="email"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+                    <!-- TELÉFONO -->
+
+                    <div class="form-group">
+
+                        <label asp-for="telefono">
+                            Teléfono
+                        </label>
+
+                        <input asp-for="telefono"
+                               class="form-control-vptalent"
+                               placeholder="Número de teléfono" />
+
+                        <span asp-validation-for="telefono"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+            <!-- BOTONES -->
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="btn-cancelar">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn-guardar">
+
+                    <i data-lucide="save"></i>
+
+                    <span>Registrar Cliente</span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        lucide.createIcons();
+    </script>
+}

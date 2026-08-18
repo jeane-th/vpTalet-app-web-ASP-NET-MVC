@@ -1,0 +1,404 @@
+﻿@model vpTalent.ViewModel.EditVacanteViewModel
+
+@{
+    ViewData["Title"] = "Editar Vacante";
+}
+
+<link rel="stylesheet"
+      href="~/css/vacante.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="form-header">
+        <div>
+            <h1>Editar Vacante</h1>
+            <p>
+                Actualiza la información de la vacante.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         CARD
+         ========================================= -->
+
+    <div class="elemento-form-card">
+
+        <form asp-action="Edit"
+              method="post">
+
+            <!-- ERRORES GENERALES-->
+            @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+            {
+                <div class="elemento-validation-summary">
+                    <div class="validation-title">
+                        <i data-lucide="circle-alert"></i>
+                        <strong>
+                            No se puede actualizar la vacante
+                        </strong>
+                    </div>
+
+                    <ul>
+                        @foreach (var error in ViewData.ModelState[string.Empty].Errors)
+                        {
+                            <li>
+                                @error.ErrorMessage
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+            }
+
+
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i data-lucide="contact"></i>
+                    <span>
+                        Información de la vacante
+                    </span>
+                </div>
+                <div class="form-grid">
+
+                    <!-- CLIENTE -->
+                    <div class="form-group full-width">
+                        <label>
+                            Cliente
+                        </label>
+
+                        <input type="text"
+                               id="buscarCliente"
+                               class="form-control-vptalent"
+                               placeholder="Buscar por razón social o RUC..."
+                               autocomplete="off"
+                               value="@Model.razonSocialCliente - RUC: @Model.rucCliente" />
+
+                        <input asp-for="idCliente"
+                               type="hidden"
+                               id="idCliente" />
+
+                        <div id="resultadosClientes"
+                             class="elemento-client-results">
+                        </div>
+
+                        <span asp-validation-for="idCliente"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+                <!-- CARGO -->
+                <div class="form-group">
+
+                    <label asp-for="cargo">
+                        Cargo
+                    </label>
+
+                    <input asp-for="cargo"
+                           class="form-control-vptalent"
+                           placeholder="Ingrese el cargo" />
+
+                    <span asp-validation-for="cargo"
+                          class="field-validation">
+                    </span>
+
+                </div>
+
+
+                    <!-- DESCRIPCIÓN -->
+                    <div class="form-group form-group-full full-width">
+                        <label asp-for="descripcion">
+                            Descripción
+                        </label>
+
+                        <textarea asp-for="descripcion"
+                                  class="form-control-vptalent textarea-vptalent"
+                                  rows="5"
+                                  placeholder="Describa las funciones y responsabilidades de la vacante"></textarea>
+
+                        <span asp-validation-for="descripcion"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PERFIL -->
+
+                    <div class="form-group form-group-full full-width">
+
+                        <label asp-for="perfil">
+                            Perfil
+                        </label>
+
+                        <textarea asp-for="perfil"
+                                  class="form-control-vptalent textarea-vptalent"
+                                  rows="5"
+                                  placeholder="Describa el perfil requerido"></textarea>
+
+                        <span asp-validation-for="perfil"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                <!-- CANTIDAD -->
+
+                <div class="form-group">
+
+                    <label asp-for="cantidadVacantes">
+                        Cantidad de Vacantes
+                    </label>
+
+                    <input asp-for="cantidadVacantes"
+                           type="number"
+                           class="form-control-vptalent"
+                           min="1"
+                           onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-'" />
+
+                    <span asp-validation-for="cantidadVacantes"
+                          class="field-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- MODALIDAD -->
+
+                <div class="form-group">
+
+                    <label asp-for="modalidad">
+                        Modalidad
+                    </label>
+
+                    <select asp-for="modalidad"
+                            asp-items="Html.GetEnumSelectList<vpTalent.Enums.ModalidadVacante>()"
+                            class="form-control-vptalent form-select-vptalent">
+                    </select>
+
+                    <span asp-validation-for="modalidad"
+                          class="field-validation">
+                    </span>
+
+                </div>
+                    <!-- UBICACIÓN -->
+                    <div class="form-group">
+
+                        <label asp-for="ubicacion">
+                            Ubicación
+                        </label>
+
+                        <input asp-for="ubicacion"
+                               class="form-control-vptalent"
+                               placeholder="Ingrese la ubicación" />
+
+                        <span asp-validation-for="ubicacion"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+                    <!-- FECHA LÍMITE -->
+
+                    <div class="form-group">
+
+                        <label asp-for="fechaLimite">
+                            Fecha Limite
+                        </label>
+
+                        <input asp-for="fechaLimite"
+                               type="date"
+                               class="form-control-vptalent" />
+
+                        <span asp-validation-for="fechaLimite"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+                    <!-- SALARIO MÍNIMO -->
+
+                    <div class="form-group">
+
+                        <label asp-for="salarioMinimo">
+                            Salario Mínimo
+                        </label>
+
+                        <input asp-for="salarioMinimo"
+                               type="number"
+                               step="0.01"
+                               min="0.01"
+                               class="form-control-vptalent"
+                               placeholder="0.00"
+                               onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-'" />
+
+                        <span asp-validation-for="salarioMinimo"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- SALARIO MÁXIMO -->
+                    <div class="form-group">
+
+                        <label asp-for="salarioMaximo">
+                            Salario Máximo
+                        </label>
+
+                        <input asp-for="salarioMaximo"
+                               type="number"
+                               step="0.01"
+                               min="0.01"
+                               class="form-control-vptalent"
+                               placeholder="0.00"
+                               onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-'" />
+
+                        <span asp-validation-for="salarioMaximo"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 BOTONES
+                 ===================================== -->
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="btn-cancelar">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn-guardar">
+
+                    <i data-lucide="save"></i>
+
+                    <span>Guardar Cambios</span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        const buscarCliente =
+            document.getElementById("buscarCliente");
+
+        const resultadosClientes =
+            document.getElementById("resultadosClientes");
+
+        const idCliente =
+            document.getElementById("idCliente");
+
+
+        buscarCliente.addEventListener("input", async function () {
+
+            const texto = this.value.trim();
+
+            resultadosClientes.innerHTML = "";
+            idCliente.value = "";
+
+
+            if (texto.length < 2) {
+                return;
+            }
+
+
+            try {
+
+                const response = await fetch(
+                    '@Url.Action("BuscarClientes", "Vacante")?texto='
+                    + encodeURIComponent(texto)
+                );
+
+
+                if (!response.ok) {
+                    return;
+                }
+
+
+                const clientes = await response.json();
+
+
+                clientes.forEach(cliente => {
+
+                    const opcion =
+                        document.createElement("button");
+
+
+                    opcion.type = "button";
+
+                    opcion.className =
+                        "elemento-cliente-option";
+
+
+                    opcion.textContent =
+                        cliente.razonSocial
+                        + " - RUC: "
+                        + cliente.ruc;
+
+
+                    opcion.addEventListener("click", function () {
+
+                        buscarCliente.value =
+                            cliente.razonSocial
+                            + " - RUC: "
+                            + cliente.ruc;
+
+                        idCliente.value =
+                            cliente.idCliente;
+
+                        resultadosClientes.innerHTML = "";
+
+                    });
+
+
+                    resultadosClientes.appendChild(opcion);
+
+                });
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+            }
+
+        });
+
+
+        lucide.createIcons();
+
+    </script>
+
+}

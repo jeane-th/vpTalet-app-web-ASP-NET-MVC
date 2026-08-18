@@ -1,0 +1,518 @@
+﻿@model vpTalent.Dtos.RealizarEntrevistaDto
+
+@{
+    ViewData["Title"] = "Realizar entrevista";
+}
+
+<link rel="stylesheet"
+      href="~/css/entrevista.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="elemento-header">
+
+        <div class="elemento-header-left">
+
+            <div>
+
+                @if (Model.modoEdicion)
+                {
+                    <h1>
+                        Editar entrevista realizada
+                    </h1>
+
+                    <p>
+                        Modifica los comentarios registrados de la entrevista.
+                    </p>
+                }
+                else
+                {
+                    <h1>
+                        Realizar entrevista
+                    </h1>
+
+                    <p>
+                        Registra el resultado de la entrevista del postulante.
+                    </p>
+                }
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTENIDO
+         ===================================================== -->
+
+    <div class="elemento-layout">
+
+
+        <!-- =================================================
+             IZQUIERDA - VACANTE
+             ================================================= -->
+
+        <section class="elemento-vacante-card">
+
+            <div class="elemento-card-header">
+
+                <div class="elemento-card-icon">
+                    <i data-lucide="briefcase-business"></i>
+                </div>
+
+                <div>
+
+                    <span class="elemento-card-label">
+                        Vacante
+                    </span>
+
+                    <h2>
+                        @Model.cargo
+                    </h2>
+
+                    <p>
+                        @Model.codigoVacante
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLIENTE -->
+
+            <div class="elemento-info-group">
+
+                <span class="elemento-info-label">
+                    Cliente
+                </span>
+
+                <strong>
+                    @Model.cliente
+                </strong>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+
+            <div class="elemento-info-group">
+
+                <span class="elemento-info-label">
+                    Descripción
+                </span>
+
+                <p>
+                    @Model.descripcionVacante
+                </p>
+
+            </div>
+
+
+            <!-- PERFIL -->
+            @if (!string.IsNullOrWhiteSpace(Model.perfil))
+            {
+                <div class="elemento-info-group">
+
+                    <span class="elemento-info-label">
+                        Perfil requerido
+                    </span>
+
+                    <p>
+                        @Model.perfil
+                    </p>
+
+                </div>
+            }
+
+
+            <!-- DATOS DE LA VACANTE -->
+
+            <div class="elemento-vacante-grid">
+
+                <div class="elemento-info-group">
+
+                    <span class="elemento-info-label">
+                        Modalidad
+                    </span>
+
+                    <strong>
+                        @Model.modalidadVacante
+                    </strong>
+
+                </div>
+
+
+                <div class="elemento-info-group">
+
+                    <span class="elemento-info-label">
+                        Ubicación
+                    </span>
+
+                    <strong>
+                        @Model.ubicacion
+                    </strong>
+
+                </div>
+
+
+                <div class="elemento-info-group">
+
+                    <span class="elemento-info-label">
+                        Vacantes
+                    </span>
+
+                    <strong>
+                        @Model.cantidadVacantes
+                    </strong>
+
+                </div>
+
+
+                <div class="elemento-info-group">
+
+                    <span class="elemento-info-label">
+                        Cubiertas
+                    </span>
+
+                    <strong>
+                        @Model.cantidadCubiertas
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALARIO -->
+
+            <div class="elemento-salario">
+
+                <span>
+                    Rango salarial
+                </span>
+
+                <strong>
+                    S/.
+                    @Model.salarioMinimo.ToString("N0")
+                    -
+                    @Model.salarioMaximo.ToString("N0")
+                </strong>
+
+            </div>
+
+
+            <!-- FECHAS -->
+
+            <div class="elemento-fechas">
+
+                <div>
+
+                    <span>
+                        Solicitud
+                    </span>
+
+                    <strong>
+                        @Model.fechaSolicitud.ToString("dd/MM/yyyy")
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Fecha límite
+                    </span>
+
+                    <strong>
+                        @Model.fechaLimiteVacante.ToString("dd/MM/yyyy")
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DERECHA - ENTREVISTA
+             ================================================= -->
+
+        <section class="elemento-form-card">
+
+            <div class="elemento-card-header">
+
+                <div class="elemento-card-icon">
+                    <i data-lucide="user-round-check"></i>
+                </div>
+
+                <div>
+
+                    <span class="elemento-card-label">
+                        Entrevista
+                    </span>
+
+                    <h2>
+                        @Model.nombrePostulante
+                    </h2>
+
+                    <p>
+                        Código: @Model.codigoPostulante
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form asp-controller="Entrevista"
+                  asp-action="Realizar"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="idEntrevista" />
+
+                <input type="hidden"
+                       asp-for="modoEdicion" />
+
+                <!-- DATOS DEL POSTULANTE -->
+
+                <div class="elemento-subtitle">
+                    Datos del postulante
+                </div>
+
+                <div class="elemento-form-grid">
+
+                    <div class="elemento-field">
+
+                        <label>
+                            DNI
+                        </label>
+
+                        <input type="text"
+                               value="@Model.dni"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Teléfono
+                        </label>
+
+                        <input type="text"
+                               value="@Model.telefono"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Correo
+                        </label>
+
+                        <input type="text"
+                               value="@Model.email"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Profesión
+                        </label>
+
+                        <input type="text"
+                               value="@Model.profesion"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field elemento-field-full">
+
+                        <label>
+                            Experiencia
+                        </label>
+
+                        <textarea readonly>@Model.experiencia</textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATOS DE LA ENTREVISTA -->
+
+                <div class="elemento-subtitle">
+                    Datos de la entrevista
+                </div>
+
+                <div class="elemento-form-grid">
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Fecha
+                        </label>
+
+                        <input type="text"
+                               value="@Model.fechaEntrevista.ToString("dd/MM/yyyy")"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Hora
+                        </label>
+
+                        <input type="text"
+                               value="@Model.horaEntrevista.ToString("HH:mm")"
+                               readonly />
+
+                    </div>
+
+
+                    <div class="elemento-field">
+
+                        <label>
+                            Modalidad
+                        </label>
+
+                        <input type="text"
+                               value="@Model.modalidad"
+                               readonly />
+
+                    </div>
+
+                </div>
+
+
+                <!-- OBSERVACIÓN DE PROGRAMACIÓN -->
+                @if (!string.IsNullOrWhiteSpace(Model.observacion))
+                {
+                    <div class="elemento-subtitle">
+                        Observación de programación
+                    </div>
+
+                    <div class="elemento-field">
+
+                        <textarea readonly
+                                  class="elemento-observacion">@Model.observacion</textarea>
+
+                    </div>
+                }
+
+
+                <!-- RESULTADO -->
+
+                <div class="elemento-subtitle">
+                    Resultado de la entrevista
+                </div>
+
+                <div class="elemento-field">
+
+                    <label asp-for="comentarioResultado">
+
+                        Comentarios de la entrevista
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <textarea asp-for="comentarioResultado"
+                              rows="7"
+                              maxlength="2000"
+                              placeholder="Registre las observaciones, evaluación y conclusiones de la entrevista..."></textarea>
+
+                    <span asp-validation-for="comentarioResultado"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- ACCIONES -->
+
+                <div class="elemento-actions">
+
+                    <a asp-controller="Entrevista"
+                       asp-action="Index"
+                       class="elemento-secondary-btn">
+
+                        <i data-lucide="x"></i>
+
+                        Cancelar
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="elemento-primary-btn">
+
+                        @if (Model.modoEdicion)
+                        {
+                            <i data-lucide="save"></i>
+
+                            <span>
+                                Guardar cambios
+                            </span>
+                        }
+                        else
+                        {
+                            <i data-lucide="check-circle"></i>
+
+                            <span>
+                                Registrar entrevista
+                            </span>
+                        }
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+
+        });
+
+    </script>
+}

@@ -1,0 +1,608 @@
+﻿/* =========================================================
+   REALIZAR ENTREVISTA
+   ========================================================= */
+
+.realizar-entrevista-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 32px 40px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.realizar-entrevista-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.realizar-entrevista-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.realizar-entrevista-back {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .realizar-entrevista-back:hover {
+        background: #f5f3ff;
+        color: #6d3fd1;
+        border-color: #d8ccf5;
+    }
+
+    .realizar-entrevista-back svg {
+        width: 19px;
+        height: 19px;
+    }
+
+.realizar-entrevista-title {
+    margin: 0;
+}
+
+    .realizar-entrevista-title h1 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+        .realizar-entrevista-title h1 svg {
+            width: 23px;
+            height: 23px;
+            color: #6d3fd1;
+        }
+
+    .realizar-entrevista-title p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.realizar-entrevista-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+
+.realizar-entrevista-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.realizar-entrevista-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.realizar-entrevista-card-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f1ebff;
+    color: #6d3fd1;
+}
+
+    .realizar-entrevista-card-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+.realizar-entrevista-card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: #1f2937;
+}
+
+.realizar-entrevista-card-header p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   CONTENIDO DE TARJETA
+   ========================================================= */
+
+.realizar-entrevista-card-body {
+    padding: 22px;
+}
+
+
+/* =========================================================
+   CANDIDATO
+   ========================================================= */
+
+.realizar-candidato {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.realizar-candidato-avatar {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f1ebff;
+    color: #6d3fd1;
+}
+
+    .realizar-candidato-avatar svg {
+        width: 24px;
+        height: 24px;
+    }
+
+.realizar-candidato-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+    .realizar-candidato-info strong {
+        font-size: 17px;
+        font-weight: 650;
+        color: #1f2937;
+    }
+
+    .realizar-candidato-info span {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+
+/* =========================================================
+   INFORMACIÓN DEL CANDIDATO
+   ========================================================= */
+
+.realizar-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.realizar-info-item {
+    min-width: 0;
+}
+
+.realizar-info-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+    .realizar-info-label svg {
+        width: 14px;
+        height: 14px;
+    }
+
+.realizar-info-value {
+    display: block;
+    font-size: 14px;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   EXPERIENCIA
+   ========================================================= */
+
+.realizar-experiencia {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.realizar-experiencia-content {
+    padding: 12px 14px;
+    background: #f8f9fc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #4b5563;
+}
+
+
+/* =========================================================
+   DATOS DE ENTREVISTA PROGRAMADA
+   ========================================================= */
+
+.realizar-programacion {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.realizar-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 650;
+    color: #374151;
+}
+
+    .realizar-subtitle svg {
+        width: 17px;
+        height: 17px;
+        color: #6d3fd1;
+    }
+
+.realizar-programacion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.realizar-programacion-item {
+    padding: 12px;
+    background: #f8f9fc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+    .realizar-programacion-item span {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 11px;
+        color: #6b7280;
+    }
+
+    .realizar-programacion-item strong {
+        font-size: 13px;
+        color: #1f2937;
+    }
+
+
+/* =========================================================
+   OBSERVACIÓN DE PROGRAMACIÓN
+   ========================================================= */
+
+.realizar-observacion {
+    margin-top: 14px;
+}
+
+.realizar-observacion-label {
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.realizar-observacion p {
+    margin: 0;
+    padding: 11px 13px;
+    background: #f8f9fc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+
+.realizar-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.realizar-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .realizar-form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+.realizar-required {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.realizar-form-group select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .realizar-form-group select:hover {
+        border-color: #b8a3e8;
+    }
+
+    .realizar-form-group select:focus {
+        outline: none;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.10);
+    }
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.realizar-form-group textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .realizar-form-group textarea::placeholder {
+        color: #9ca3af;
+    }
+
+    .realizar-form-group textarea:hover {
+        border-color: #b8a3e8;
+    }
+
+    .realizar-form-group textarea:focus {
+        outline: none;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.10);
+    }
+
+
+/* =========================================================
+   VALIDACIÓN
+   ========================================================= */
+
+.realizar-validation {
+    font-size: 12px;
+    color: #dc2626;
+}
+
+.validation-summary-errors {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   INFORMACIÓN DEL RESULTADO
+   ========================================================= */
+
+.realizar-info-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1px solid #e0d7f7;
+    border-radius: 8px;
+    background: #faf8ff;
+}
+
+    .realizar-info-message svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        color: #6d3fd1;
+    }
+
+    .realizar-info-message strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 12px;
+        color: #4c2c91;
+    }
+
+    .realizar-info-message p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #6b7280;
+    }
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.realizar-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.realizar-btn-secondary,
+.realizar-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.realizar-btn-secondary {
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #4b5563;
+}
+
+    .realizar-btn-secondary:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+    }
+
+.realizar-btn-primary {
+    border: 1px solid #6d3fd1;
+    background: #6d3fd1;
+    color: #ffffff;
+}
+
+    .realizar-btn-primary:hover {
+        background: #5b32b5;
+        border-color: #5b32b5;
+    }
+
+    .realizar-btn-primary:active,
+    .realizar-btn-secondary:active {
+        transform: translateY(1px);
+    }
+
+    .realizar-btn-primary svg,
+    .realizar-btn-secondary svg {
+        width: 16px;
+        height: 16px;
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .realizar-entrevista-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .realizar-entrevista-page {
+        padding: 20px 16px 30px;
+    }
+
+    .realizar-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .realizar-programacion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .realizar-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .realizar-btn-primary,
+    .realizar-btn-secondary {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .realizar-entrevista-header {
+        margin-bottom: 20px;
+    }
+
+    .realizar-entrevista-title h1 {
+        font-size: 20px;
+    }
+
+    .realizar-entrevista-card-body {
+        padding: 16px;
+    }
+
+    .realizar-candidato-avatar {
+        width: 44px;
+        height: 44px;
+    }
+}

@@ -1,0 +1,377 @@
+﻿@{
+    var nombreUsuario = Context.Session.GetString("nombre");
+    var rolUsuario = Context.Session.GetString("rol");
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>vpTalent - @ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+            body {
+                margin: 0;
+                background-color: #f8f9fa;
+            }
+
+            /* =========================
+                       SIDEBAR
+            ========================= */
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 158px;
+                height: 100vh;
+                background-color: #211d3d;
+                color: white;
+                padding-top: 20px;
+                z-index: 1000;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Logo */
+
+            .sidebar-logo {
+                text-align: center;
+                margin-bottom: 20px;
+
+            }
+
+                .sidebar-logo .subtitle {
+                    font-size: 9px;
+                    color: #ffffff;
+                    margin-top: -2px;
+                }
+
+                .sidebar-logo .logo img {
+                    width: 90px;
+                    height: auto;
+                    display: block;
+                    margin: 0 auto;
+                    margin-bottom: 10px;
+                }
+            /* =========================
+                       MENU
+            ========================= */
+
+            .sidebar-menu {
+                padding: 0 5px;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .sidebar-user:last-child {
+                margin-top: auto;
+            }
+
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 34px;
+                padding: 0 10px;
+                margin-bottom: 4px;
+                border-radius: 8px;
+                color: #b9b5d0;
+                text-decoration: none;
+                font-size: 16px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+
+                .sidebar-link:hover {
+                    background-color: #6C4CF1;
+                    color: white;
+                }
+
+                .sidebar-link.active {
+                    background-color: #7048ed;
+                    color: white;
+                }
+
+            .sidebar-icon {
+                width: 14px;
+                text-align: center;
+            }
+
+            /* =========================
+                       SECCIONES
+            ========================= */
+
+            .sidebar-section {
+                font-size: 10px;
+                letter-spacing: 1px;
+                color: #b9b5d0;
+                margin: 45px 12px 10px;
+            }
+
+            /* =========================
+                       CONTENIDO
+            ========================= */
+
+            .main-content {
+                margin-left: 158px;
+                min-height: 100vh;
+                background-color: #f8f9fa;
+            }
+
+            .sidebar-user-container {
+                margin-top: auto;
+                padding-bottom: 20px;
+            }
+
+            .sidebar-user-container {
+                margin-top: auto;
+                padding-bottom: 20px;
+            }
+
+            .sidebar-logout {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 34px;
+                padding: 0 10px;
+                margin-top: 8px;
+                border-radius: 8px;
+                color: #b9b5d0;
+                text-decoration: none;
+                font-size: 15px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+
+                .sidebar-logout:hover {
+                    background-color: #6C4CF1;
+                    color: white;
+                }
+
+            .sidebar-user {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 34px;
+                padding: 0 10px;
+                margin-bottom: 4px;
+                border-radius: 8px;
+                color: #b9b5d0;
+                text-decoration: none;
+                font-size: 16px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         MENÚ LATERAL
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+
+            <div class="logo">
+                <img src="~/images/Logo_Blanco.png" alt="VP Talent" />
+            </div>
+
+            <div class="subtitle">
+                RMS
+            </div>
+
+        </div>
+
+
+        <!-- MENÚ PRINCIPAL -->
+
+        <nav class="sidebar-menu">
+
+            <!-- Dashboard -->
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="sidebar-link">
+                <i data-lucide="gauge"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            
+            <!-- ------ -->
+
+            <div class="sidebar-section">
+                
+            </div>
+
+            <!-- Procesos -->
+            @if (rolUsuario == "GERENTE" ||
+                rolUsuario == "ANALISTA" ||
+                rolUsuario == "RECLUTADOR")
+            {
+                <a asp-controller="Proceso"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i data-lucide="clipboard-list"></i>
+
+                    <span>Procesos</span>
+
+                </a>
+            }
+
+            <!-- Entrevistas -->
+
+
+            @if (rolUsuario == "GERENTE" ||
+            rolUsuario == "ANALISTA" ||
+            rolUsuario == "RECLUTADOR")
+            {
+                <a asp-controller="Entrevista"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+
+                    <i data-lucide="calendar-clock"></i>
+
+                    <span>Entrevistas</span>
+
+                </a>
+            }
+            <!-- Candidatos -->
+
+
+            @if (rolUsuario == "GERENTE" ||
+                rolUsuario == "ANALISTA" ||
+                rolUsuario == "RECLUTADOR")
+            {
+                <a asp-controller="Postulante"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Postulantes</span>
+
+                </a>
+            }
+
+
+            <!-- ------ -->
+
+            <div class="sidebar-section">
+            </div>
+
+
+            <!-- Clientes -->
+
+
+            @if (rolUsuario == "GERENTE")
+            {
+                <a asp-controller="Cliente"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i data-lucide="building-2"></i>
+                    <span>Clientes</span>
+
+                </a>
+            }
+            
+            <!-- Vacantes -->
+
+
+            @if (rolUsuario == "GERENTE" || rolUsuario == "ANALISTA")
+            {
+                <a asp-controller="Vacante"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i data-lucide="contact-round"></i>
+                    <span>Vacantes</span>
+
+                </a>
+            }
+
+            @if (rolUsuario == "GERENTE")
+            {
+                <!-- SEGURIDAD -->
+
+                <div class="sidebar-section">
+                    SEGURIDAD
+                </div>
+
+
+                <!-- Usuarios -->
+
+                <a asp-controller="Usuario"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>Usuarios</span>
+
+                </a>
+            }
+
+
+            <!-- USUARIO -->
+
+
+            <div class="sidebar-user-container">
+                <div class="sidebar-section">
+                    USUARIO
+                </div>
+                <div class="sidebar-user">
+                    <i data-lucide="user-round"></i>
+                    <strong>@nombreUsuario</strong>
+                </div>
+
+                <div class="sidebar-user">
+                    <span>@rolUsuario</span>
+                </div>
+
+                <a asp-controller="Login"
+                   asp-action="Logout"
+                   class="sidebar-logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar sesión</span>
+                </a>
+
+            </div>
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+         ========================= -->
+
+    <main class="main-content">
+
+        @RenderBody()
+
+    </main>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+            lucide.createIcons();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+﻿
+
+/* =========================================================
+   BOTONES DEL PROCESO
+   ========================================================= */
+
+.proceso-primary-btn,
+.proceso-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.proceso-primary-btn {
+    border: 1px solid #7048ed;
+    background: #7048ed;
+    color: #ffffff;
+}
+
+    .proceso-primary-btn:hover {
+        background: #633bdc;
+        border-color: #633bdc;
+        color: #ffffff;
+    }
+
+.proceso-secondary-btn {
+    border: 1px solid #dfe3ea;
+    background: #ffffff;
+    color: #667085;
+}
+
+    .proceso-secondary-btn:hover {
+        border-color: #d9d0ff;
+        background: #f7f5ff;
+        color: #7048ed;
+    }
+
+    .proceso-primary-btn svg,
+    .proceso-secondary-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+
+
+/* =========================================================
+   MODAL - REGISTRAR ENTREVISTA
+   ========================================================= */
+
+.proceso-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+    .proceso-modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.proceso-modal {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #eaecf0;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(16, 24, 40, 0.18);
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+
+.proceso-modal-overlay.active .proceso-modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.proceso-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.proceso-modal-kicker {
+    display: block;
+    margin-bottom: 5px;
+    color: #7048ed;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.proceso-modal-header h2 {
+    margin: 0;
+    color: #1d2939;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.proceso-modal-header p {
+    margin: 5px 0 0;
+    color: #98a2b3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CERRAR
+   ========================================================= */
+
+.proceso-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #667085;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+    .proceso-modal-close:hover {
+        background: #f2f4f7;
+        color: #344054;
+    }
+
+    .proceso-modal-close svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+/* =========================================================
+   CANDIDATO SELECCIONADO
+   ========================================================= */
+
+.proceso-modal-candidate {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 24px;
+    padding: 13px 14px;
+    border: 1px solid #e9e5ff;
+    border-radius: 9px;
+    background: #faf9ff;
+}
+
+.proceso-modal-candidate-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #eee9ff;
+    color: #7048ed;
+}
+
+    .proceso-modal-candidate-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+.proceso-modal-candidate div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.proceso-modal-candidate span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.proceso-modal-candidate strong {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.proceso-modal-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 24px;
+}
+
+.proceso-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hora-entrevista-group {
+    display: flex;
+    gap: 20px;
+}
+
+
+.proceso-modal-field-full {
+    grid-column: 1 / -1;
+}
+
+.proceso-modal-field label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.proceso-modal-field input,
+.proceso-modal-field select,
+.proceso-modal-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344054;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.proceso-modal-field input,
+.proceso-modal-field select {
+    height: 40px;
+    padding: 0 11px;
+}
+
+.proceso-modal-field textarea {
+    min-height: 90px;
+    padding: 10px 11px;
+    resize: vertical;
+}
+
+    .proceso-modal-field input:focus,
+    .proceso-modal-field select:focus,
+    .proceso-modal-field textarea:focus {
+        border-color: #9b82ed;
+        box-shadow: 0 0 0 3px rgba(112, 72, 237, 0.08);
+    }
+
+    .proceso-modal-field input::placeholder,
+    .proceso-modal-field textarea::placeholder {
+        color: #b0b7c3;
+    }
+
+
+
+
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.proceso-modal-field input,
+.proceso-modal-field select,
+.proceso-modal-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344054;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+
+.proceso-modal-field input,
+.proceso-modal-field select {
+    height: 38px;
+    padding: 0 10px;
+}
+
+
+.proceso-modal-field textarea {
+    min-height: 82px;
+    padding: 9px 10px;
+    resize: vertical;
+}
+
+
+    .proceso-modal-field input:focus,
+    .proceso-modal-field select:focus,
+    .proceso-modal-field textarea:focus {
+        border-color: #9b82ed;
+        box-shadow: 0 0 0 3px rgba(112, 72, 237, 0.08);
+    }
+
+
+    .proceso-modal-field input::placeholder,
+    .proceso-modal-field textarea::placeholder {
+        color: #b0b7c3;
+    }
+
+
+/* =========================================================
+   FOOTER MODAL
+   ========================================================= */
+
+.proceso-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 15px 24px;
+    border-top: 1px solid #f0f1f3;
+}
+
+
+    .proceso-modal-footer
+    .proceso-secondary-btn,
+    .proceso-modal-footer
+    .proceso-primary-btn {
+        min-height: 36px;
+    }
+
+

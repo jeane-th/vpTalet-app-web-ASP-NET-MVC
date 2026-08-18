@@ -1,0 +1,804 @@
+﻿@model IEnumerable<vpTalent.Dtos.CandidatoDisponibleDto>
+
+@{
+    ViewData["Title"] = "Agregar candidatos";
+
+    int idProceso = ViewBag.IdProceso;
+    string codigoProceso = ViewBag.CodigoProceso;
+    string? buscar = ViewBag.Buscar;
+}
+
+<link rel="stylesheet"
+      href="~/css/proceso.css"
+      asp-append-version="true" />
+
+<div class="elemento-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="elemento-header">
+
+        <div>
+
+            <h1>Agregar candidatos</h1>
+
+            <p>
+                Selecciona un postulante para revisar su información
+                antes de incorporarlo al proceso
+                <strong>@codigoProceso</strong>.
+            </p>
+
+        </div>
+
+        <a asp-controller="Proceso"
+           asp-action="Gestionar"
+           asp-route-id="@idProceso"
+           class="elemento-back-btn">
+
+            <i data-lucide="arrow-left"></i>
+
+            <span>Volver al proceso</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTENEDOR PRINCIPAL
+         ===================================================== -->
+
+    <div class="agregar-candidatos-layout">
+
+
+        <!-- =================================================
+             PANEL IZQUIERDO
+             ================================================= -->
+
+        <div class="agregar-candidatos-list-panel">
+
+
+            <!-- BUSCADOR -->
+
+            <div class="candidatos-search">
+
+                <form asp-controller="ParticipacionProceso"
+                      asp-action="AgregarCandidatos"
+                      method="get">
+
+                    <input type="hidden"
+                           name="idProceso"
+                           value="@idProceso" />
+
+                    <div class="candidatos-search-box">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="text"
+                               name="buscar"
+                               value="@buscar"
+                               placeholder="Buscar por nombre, apellido, DNI o profesión..."
+                               autocomplete="off" />
+
+                        @if (!string.IsNullOrWhiteSpace(buscar))
+                        {
+                            <a asp-controller="ParticipacionProceso"
+                               asp-action="AgregarCandidatos"
+                               asp-route-idProceso="@idProceso"
+                               class="candidatos-clear"
+                               title="Limpiar búsqueda">
+
+                                <i data-lucide="x"></i>
+
+                            </a>
+                        }
+
+                    </div>
+
+                    <button type="submit"
+                            class="candidatos-search-btn">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Buscar</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =================================================
+                 CABECERA DEL LISTADO
+                 ================================================= -->
+
+            <div class="candidatos-list-header">
+
+                <div>
+
+                    <h2>
+                        Postulantes disponibles
+                    </h2>
+
+                    <p>
+                        Selecciona un candidato para consultar
+                        su información.
+                    </p>
+
+                </div>
+
+                <span class="candidatos-count">
+                    @Model.Count()
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 LISTADO
+                 ================================================= -->
+
+            @if (Model.Any())
+            {
+                <div class="candidatos-list">
+
+                    @foreach (var candidato in Model)
+                    {
+                        <button type="button"
+                                class="candidato-item"
+                                data-id-postulante="@candidato.IdPostulante">
+
+                            <div class="candidato-info">
+
+                                <div class="candidato-avatar">
+
+                                    <i data-lucide="user"></i>
+
+                                </div>
+
+                                <div class="candidato-data">
+
+                                    <div class="candidato-nombre">
+
+                                        @candidato.Nombre
+                                        @candidato.Apellido
+
+                                    </div>
+
+                                    <div class="candidato-profesion">
+
+                                        @candidato.Profesion
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <i data-lucide="chevron-right"
+                               class="candidato-arrow"></i>
+
+                        </button>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="elemento-empty">
+
+                    <div class="elemento-empty-icon">
+
+                        <i data-lucide="users-round"></i>
+
+                    </div>
+
+                    <h3>
+                        No hay postulantes disponibles
+                    </h3>
+
+                    @if (!string.IsNullOrWhiteSpace(buscar))
+                    {
+                        <p>
+                            No se encontraron postulantes que
+                            coincidan con
+                            "<strong>@buscar</strong>".
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            No existen postulantes activos
+                            disponibles para este proceso.
+                        </p>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- =================================================
+             PANEL DERECHO
+             ================================================= -->
+
+        <div class="agregar-candidatos-detail-panel">
+
+
+            <!-- =================================================
+                 ESTADO INICIAL
+                 ================================================= -->
+
+            <div id="candidato-detail-empty"
+                 class="candidato-detail-empty">
+
+                <div class="candidato-detail-empty-icon">
+
+                    <i data-lucide="user-search"></i>
+
+                </div>
+
+                <h2>
+                    Selecciona un candidato
+                </h2>
+
+                <p>
+                    Selecciona un postulante de la lista para
+                    consultar toda su información antes de
+                    agregarlo al proceso.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 ESTADO DE CARGA
+                 ================================================= -->
+
+            <div id="candidato-detail-loading"
+                 class="candidato-detail-empty"
+                 style="display:none;">
+
+                <div class="candidato-detail-empty-icon">
+
+                    <i data-lucide="loader-circle"></i>
+
+                </div>
+
+                <h2>
+                    Cargando información
+                </h2>
+
+                <p>
+                    Consultando los datos del postulante...
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 DETALLE
+                 ================================================= -->
+
+            <div id="candidato-detail"
+                 class="candidato-detail"
+                 style="display:none;">
+
+
+                <!-- HEADER -->
+
+                <div class="candidato-detail-header">
+
+                    <div class="candidato-detail-avatar">
+
+                        <i data-lucide="user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="candidato-detail-label">
+                            CANDIDATO
+                        </span>
+
+                        <h2 id="detalle-nombre">
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN PERSONAL -->
+
+                <div class="candidato-detail-section">
+
+                    <h3>
+                        Información personal
+                    </h3>
+
+                    <div class="candidato-detail-grid">
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Código
+                            </span>
+
+                            <strong id="detalle-codigo">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                DNI
+                            </span>
+
+                            <strong id="detalle-dni">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Nombre completo
+                            </span>
+
+                            <strong id="detalle-nombre-completo">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Profesión
+                            </span>
+
+                            <strong id="detalle-profesion">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Correo
+                            </span>
+
+                            <strong id="detalle-email">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Teléfono
+                            </span>
+
+                            <strong id="detalle-telefono">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPERIENCIA -->
+
+                <div class="candidato-detail-section">
+
+                    <h3>
+                        Experiencia
+                    </h3>
+
+                    <div class="candidato-detail-experience"
+                         id="detalle-experiencia">
+                    </div>
+
+                </div>
+
+
+                <!-- CV -->
+
+                <div class="candidato-detail-section">
+
+                    <h3>
+                        Documentación
+                    </h3>
+
+                    <div class="candidato-detail-cv">
+
+                        <div>
+
+                            <i data-lucide="file-text"></i>
+
+                            <span>
+                                Currículum Vitae
+                            </span>
+
+                        </div>
+
+                        <a id="detalle-cv"
+                           href="#"
+                           target="_blank"
+                           class="candidato-cv-btn">
+
+                            <i data-lucide="external-link"></i>
+
+                            <span>
+                                Ver CV
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESTADO -->
+
+                <div class="candidato-detail-section">
+
+                    <div class="candidato-detail-grid">
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Estado
+                            </span>
+
+                            <strong id="detalle-estado">
+                            </strong>
+
+                        </div>
+
+                        <div class="candidato-detail-field">
+
+                            <span>
+                                Fecha de registro
+                            </span>
+
+                            <strong id="detalle-fecha">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     AGREGAR AL PROCESO
+                     ================================================= -->
+
+                <div class="candidato-detail-action">
+
+                    <form asp-controller="ParticipacionProceso"
+                          asp-action="AgregarCandidato"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="idProceso"
+                               value="@idProceso" />
+
+                        <input type="hidden"
+                               id="idPostulanteSeleccionado"
+                               name="idPostulante"
+                               value="" />
+
+                        <button type="submit"
+                                id="btn-agregar-candidato"
+                                class="candidato-add-btn"
+                                disabled>
+
+                            <i data-lucide="user-plus"></i>
+
+                            <span>
+                                Agregar al proceso
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            lucide.createIcons();
+
+
+            /* =====================================================
+               ELEMENTOS
+               ===================================================== */
+
+            const candidatos =
+                document.querySelectorAll(".candidato-item");
+
+            const detalleVacio =
+                document.getElementById("candidato-detail-empty");
+
+            const detalleLoading =
+                document.getElementById("candidato-detail-loading");
+
+            const detalle =
+                document.getElementById("candidato-detail");
+
+            const idSeleccionado =
+                document.getElementById(
+                    "idPostulanteSeleccionado"
+                );
+
+            const botonAgregar =
+                document.getElementById(
+                    "btn-agregar-candidato"
+                );
+
+
+            /* =====================================================
+               URL DEL ENDPOINT
+               ===================================================== */
+
+            const urlDetalle =
+                '@Url.Action("DetalleCandidato", "ParticipacionProceso")';
+
+
+            /* =====================================================
+               SELECCIONAR CANDIDATO
+               ===================================================== */
+
+            candidatos.forEach(candidato => {
+
+                candidato.addEventListener("click", async function () {
+
+                    const idPostulante =
+                        this.dataset.idPostulante;
+
+
+                    /*
+                     * Quitar selección anterior
+                     */
+
+                    candidatos.forEach(item => {
+
+                        item.classList.remove("selected");
+
+                    });
+
+
+                    /*
+                     * Marcar seleccionado
+                     */
+
+                    this.classList.add("selected");
+
+
+                    /*
+                     * Guardar ID
+                     */
+
+                    idSeleccionado.value =
+                        idPostulante;
+
+
+                    /*
+                     * Ocultar estados anteriores
+                     */
+
+                    detalleVacio.style.display = "none";
+
+                    detalle.style.display = "none";
+
+                    detalleLoading.style.display = "flex";
+
+                    botonAgregar.disabled = true;
+
+
+                    try {
+
+                        /*
+                         * CONSULTA AL SERVIDOR
+                         */
+
+                        const response =
+                            await fetch(
+                                `${urlDetalle}?idPostulante=${idPostulante}`
+                            );
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "No se pudo obtener la información del candidato."
+                            );
+
+                        }
+
+
+                        /*
+                         * Convertir respuesta JSON
+                         */
+
+                        const candidatoDetalle =
+                            await response.json();
+
+
+                        /*
+                         * Mostrar información
+                         */
+
+                        document.getElementById(
+                            "detalle-nombre"
+                        ).textContent =
+                            `${candidatoDetalle.nombre} ${candidatoDetalle.apellido}`;
+
+
+                        document.getElementById(
+                            "detalle-codigo"
+                        ).textContent =
+                            candidatoDetalle.codigo ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-dni"
+                        ).textContent =
+                            candidatoDetalle.dni ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-nombre-completo"
+                        ).textContent =
+                            `${candidatoDetalle.nombre ?? ""} ${candidatoDetalle.apellido ?? ""}`;
+
+
+                        document.getElementById(
+                            "detalle-profesion"
+                        ).textContent =
+                            candidatoDetalle.profesion ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-email"
+                        ).textContent =
+                            candidatoDetalle.email ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-telefono"
+                        ).textContent =
+                            candidatoDetalle.telefono ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-experiencia"
+                        ).textContent =
+                            candidatoDetalle.experiencia ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-estado"
+                        ).textContent =
+                            candidatoDetalle.estado ?? "-";
+
+
+                        document.getElementById(
+                            "detalle-fecha"
+                        ).textContent =
+                            candidatoDetalle.fechaRegistro ?? "-";
+
+
+                        /*
+                         * CV
+                         */
+
+                        const cv =
+                            document.getElementById(
+                                "detalle-cv"
+                            );
+
+
+                        if (candidatoDetalle.rutaCv) {
+
+                            cv.href =
+                                candidatoDetalle.rutaCv;
+
+                            cv.style.display = "inline-flex";
+
+                        }
+                        else {
+
+                            cv.removeAttribute("href");
+
+                            cv.style.display = "none";
+
+                        }
+
+
+                        /*
+                         * Mostrar detalle
+                         */
+
+                        detalleLoading.style.display =
+                            "none";
+
+                        detalle.style.display =
+                            "block";
+
+
+                        /*
+                         * Habilitar botón
+                         */
+
+                        botonAgregar.disabled = false;
+
+
+                        /*
+                         * Actualizar iconos
+
+                         */
+
+                        lucide.createIcons();
+
+                    }
+                    catch (error) {
+
+                        console.error(error);
+
+
+                        detalleLoading.style.display =
+                            "none";
+
+                        detalleVacio.style.display =
+                            "flex";
+
+                        detalleVacio.querySelector("h2")
+                            .textContent =
+                            "No se pudo cargar la información";
+
+
+                        detalleVacio.querySelector("p")
+                            .textContent =
+                            "Ocurrió un error al consultar los datos del postulante.";
+
+
+                        idSeleccionado.value = "";
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}

@@ -1,0 +1,524 @@
+﻿@model vpTalent.ViewModel.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<link rel="stylesheet"
+      href="~/css/dashboard.css"
+      asp-append-version="true" />
+
+
+<div class="dashboard-page">
+
+    <!-- =========================================
+         ENCABEZADO
+         ========================================= -->
+
+    <div class="elemento-header">
+
+        <div>
+            <h1>
+                Bienvenido, @Model.NombreUsuario
+            </h1>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         RESUMEN DE PROCESOS
+         ========================================= -->
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-section-header">
+
+            <div>
+                <h2>Procesos</h2>
+
+                <span>
+                    Resumen de los procesos de selección
+                </span>
+            </div>
+
+            <a asp-controller="Proceso"
+               asp-action="Index"
+
+               class="dashboard-link">
+                <i data-lucide="move-left"></i>
+                  Ver todos
+            </a>
+
+        </div>
+
+
+        <div class="dashboard-cards">
+
+            <!-- Procesos activos -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">
+                    <i data-lucide="briefcase-business"></i>
+                </div>
+
+                <div>
+
+                    <span class="dashboard-card-label">
+                        Procesos activos
+                    </span>
+
+                    <strong>
+                        @Model.ProcesosActivos
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- En evaluación -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">
+                    <i data-lucide="users-round"></i>
+                </div>
+
+                <div>
+
+                    <span class="dashboard-card-label">
+                        En evaluación cliente
+                    </span>
+
+                    <strong>
+                        @Model.ProcesosEnEvaluacionCliente
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             TABLA DE PROCESOS
+             ========================================= -->
+
+        <div class="elemento-table-card">
+
+            <div class="dashboard-table-header">
+
+                <h3>Procesos recientes</h3>
+
+            </div>
+
+
+            @if (Model.ProcesosRecientes.Any())
+            {
+                <div class="table-container">
+
+                    <table class="elemento-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>CÓDIGO</th>
+                                <th>VACANTE</th>
+                                <th>CLIENTE</th>
+                                <th>RESPONSABLE</th>
+                                <th>ESTADO</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var proceso
+                                in Model.ProcesosRecientes)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <span class="elemento-codigo">
+                                            @proceso.Codigo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-vacante-cargo">
+                                        @proceso.IdVacanteNavigation.Cargo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-responsable">
+                                        @proceso.IdVacanteNavigation.IdClienteNavigation.RazonSocial
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="elemento-responsable">
+                                        @proceso.IdUsuarioNavigation.Nombre
+                                        @proceso.IdUsuarioNavigation.Apellido
+                                        </span>
+                                    </td>
+                                    <td>
+
+                                        @switch (proceso.Estado)
+                                        {
+                                            case "ABIERTO":
+
+                                                <span class="elemento-status status-abierto">
+                                                    Abierto
+                                                </span>
+
+                                                break;
+
+
+                                            case "EN_SELECCION":
+
+                                                <span class="elemento-status status-seleccion">
+                                                    En selección
+                                                </span>
+
+                                                break;
+
+
+                                            case "EN_ENTREVISTA":
+
+                                                <span class="elemento-status status-entrevista">
+                                                    En entrevista
+                                                </span>
+
+                                                break;
+
+
+                                            case "TERNA":
+
+                                                <span class="elemento-status status-terna">
+                                                    Terna
+                                                </span>
+
+                                                break;
+
+
+                                            case "EN_EVALUACION_CLIENTE":
+
+                                                <span class="elemento-status status-evaluacion">
+                                                    Evaluación cliente
+                                                </span>
+
+                                                break;
+
+
+                                            case "CERRADO":
+
+                                                <span class="elemento-status status-cerrado">
+                                                    Cerrado
+                                                </span>
+
+                                                break;
+
+
+                                            case "CANCELADO":
+
+                                                <span class="elemento-status status-cancelado">
+                                                    Cancelado
+                                                </span>
+
+                                                break;
+
+
+                                            default:
+
+                                                <span class="elemento-status">
+                                                    @proceso.Estado
+                                                </span>
+
+                                                break;
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        <div class="elemento-acciones">
+                                        <a asp-controller="Proceso"
+                                           asp-action="Gestionar"
+                                           asp-route-id="@proceso.IdProceso"
+                                           class="proceso-secondary-btn"
+                                           title="Ver proceso">
+
+                                            <i data-lucide="eye"></i>
+
+                                        </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+
+                <div class="elemento-empty">
+
+                    <div class="elemento-empty-icon">
+
+                        <i data-lucide="clipboard-list"></i>
+
+                    </div>
+
+                    <h3>
+                        No hay procesos registrados
+                    </h3>
+
+                    <p>
+                        Todavía no se ha iniciado ningún proceso de selección.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         RESUMEN DE ENTREVISTAS
+         ========================================= -->
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-section-header">
+
+            <div>
+                <h2>Entrevistas</h2>
+
+                <span>
+                    Resumen de las entrevistas de selección
+                </span>
+            </div>
+
+            <a asp-controller="Entrevista"
+               asp-action="Index"
+               class="dashboard-link">
+                Ver todas
+            </a>
+
+        </div>
+
+
+        <div class="dashboard-cards">
+
+
+            <!-- Programadas -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+
+                <div>
+
+                    <span class="dashboard-card-label">
+                        Programadas
+                    </span>
+
+                    <strong>
+                        @Model.EntrevistasProgramadas
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hoy -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div>
+
+                    <span class="dashboard-card-label">
+                        Para hoy
+                    </span>
+
+                    <strong>
+                        @Model.EntrevistasHoy
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pendientes -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">
+                    <i data-lucide="clock-3"></i>
+                </div>
+
+                <div>
+
+                    <span class="dashboard-card-label">
+                        Pendientes de resultado
+                    </span>
+
+                    <strong>
+                        @Model.EntrevistasPendientesResultado
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             TABLA DE ENTREVISTAS
+             ========================================= -->
+
+  
+        <div class="elemento-table-card">
+
+            <div class="dashboard-table-header">
+
+                <h3>Próximas entrevistas</h3>
+
+            </div>
+
+
+            @if (Model.ProximasEntrevistas.Any())
+            {
+                <div class="table-container">
+
+                    <table class="elemento-table elemento-table-2">
+
+
+                        <thead>
+
+                            <tr>
+                                <th>PROCESO</th>
+                                <th>FECHA</th>
+                                <th>HORA</th>
+                                <th>POSTULANTE</th>
+                                <th>CARGO</th>
+                                <th>RESPONSABLE</th>
+                                <th>MODALIDAD</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var entrevista
+                                in Model.ProximasEntrevistas)
+                            {
+                                var participacion =
+                                    entrevista.IdParticipacionNavigation;
+
+                                var proceso =
+                                    participacion.IdProcesoNavigation;
+
+                                var postulante =
+                                    participacion.IdPostulanteNavigation;
+
+                                <tr>
+                                    <td>
+                                        <span class="elemento-codigo">
+                                            @proceso.Codigo
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @entrevista.FechaEntrevista.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @entrevista.HoraEntrevista.ToString("hh\\:mm")
+                                    </td>
+
+                                    <td>
+                                        @postulante.Nombre
+                                        @postulante.Apellido
+                                    </td>
+
+                                    <td>
+                                        @proceso.IdVacanteNavigation.Cargo
+                                    </td>
+                                    <td>
+                                        @proceso.IdUsuarioNavigation.Nombre
+                                        @proceso.IdUsuarioNavigation.Apellido
+                                        
+                                    </td>
+                                    <td>
+                                        @entrevista.Modalidad
+                                    </td>
+
+                                    <td>
+                                        <div class="elemento-acciones">
+                                            <a asp-controller="Entrevista"
+                                               asp-action="Details"
+                                               asp-route-id="@proceso.IdProceso"
+                                               class="proceso-secondary-btn"
+                                               title="Ver entrevista">
+
+                                                <i data-lucide="eye"></i>
+
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="elemento-empty">
+
+                    <div class="elemento-empty-icon">
+
+                        <i data-lucide="calendar-check"></i>
+
+                    </div>
+
+                    <h3>
+                        No hay entrevistas registradas
+                    </h3>
+
+                    <p>
+                        Todavía no se han registrado entrevistas.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

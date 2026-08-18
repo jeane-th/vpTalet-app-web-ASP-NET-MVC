@@ -1,0 +1,197 @@
+﻿@model vpTalent.Dtos.RegisterUsuarioDto
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<link rel="stylesheet"
+      href="~/css/usuario.css"
+      asp-append-version="true" />
+
+<div class="elemento-form-page">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="form-header">
+        <div>
+            <h1>Editar Usuario</h1>
+            <p>
+                Actualiza la información del usuario.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CARD
+         ========================================= -->
+
+    <div class="elemento-form-card">
+
+        <form asp-action="Edit" method="post">
+            <!-- ERRORES GENERALES -->
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <!-- ID -->
+            <input type="hidden"
+                   asp-for="idUsuario" />
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i data-lucide="user-round"></i>
+                    <span>Información del usuario</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- NOMBRE -->
+                    <div class="form-group">
+                        <label asp-for="nombre">
+                            Nombre
+                        </label>
+
+                        <input asp-for="nombre"
+                               class="form-control-vptalent"
+                               placeholder="Ingrese el nombre" />
+
+                        <span asp-validation-for="nombre"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                   <!-- APELLIDO -->
+                    <div class="form-group">
+
+                        <label asp-for="apellido">
+                            Apellido
+                        </label>
+
+                        <input asp-for="apellido"
+                               class="form-control-vptalent"
+                               placeholder="Ingrese el apellido" />
+
+                        <span asp-validation-for="apellido"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group form-group-full">
+
+                        <label asp-for="email">
+                            Correo electrónico
+                        </label>
+
+                        <input asp-for="email"
+                               type="email"
+                               class="form-control-vptalent"
+                               placeholder="correo@empresa.com" />
+
+                        <span asp-validation-for="email"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                    <!-- CONTRASEÑA -->
+                    <div class="form-group form-group-full">
+
+                        <label asp-for="password">
+                            Nueva contraseña
+                        </label>
+
+                        <input asp-for="password"
+                               type="password"
+                               class="form-control-vptalent"
+                               placeholder="Dejar vacío para conservar la actual" />
+
+                        <span asp-validation-for="password"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                    <!-- ROL -->
+                    <div class="form-group">
+
+                        <label asp-for="rol">
+                            Rol
+                        </label>
+
+                        <select asp-for="rol"
+                                class="form-control-vptalent">
+
+                            <option value="">Seleccione un rol</option>
+
+                            <option value="GERENTE">
+                                GERENTE
+                            </option>
+
+                            <option value="ANALISTA">
+                                ANALISTA
+                            </option>
+
+                            <option value="RECLUTADOR">
+                                RECLUTADOR
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="rol"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 ACCIONES
+                 ===================================== -->
+
+            <div class="form-actions">
+                <a asp-action="Index"
+                   class="btn-cancelar">
+                   Cancelar
+                </a>
+
+                <button type="submit"
+                        class="btn-guardar">
+                    <i data-lucide="save"></i>
+                    <span>Guardar Cambios</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        lucide.createIcons();
+    </script>
+}
